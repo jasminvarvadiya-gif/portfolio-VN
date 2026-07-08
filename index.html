@@ -100,7 +100,7 @@
                     <a href="about.html" class="nav-link">About</a>
                     <a href="services.html" class="nav-link">Services</a>
                     <a href="case-studies.html" class="nav-link">Work</a>
-                   
+
                     <a href="contact.html"
                         class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-lg hover:bg-slate transition-colors">
                         <span class="btn-inner">Let's Talk <iconify-icon icon="lucide:arrow-right"
@@ -279,23 +279,24 @@
             <div class="bg-grid-layer" style="opacity:0.3;"></div>
 
             <div class="max-w-6xl mx-auto relative z-10">
-                <div class="about-split-grid">
-                    <div class="about-split-text">
-                        <span class="section-label fade-up">About</span>
-                        <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-4 fade-up">
-                            <span class="line-reveal"><span>The Mind Behind the Strategy</span></span>
-                        </h2>
-                        <p class="text-slate mt-4 max-w-lg mx-auto text-sm md:text-base font-light fade-up">Vivek
-                            Nathwani
-                            is an
-                            entrepreneur, digital strategist, and LinkedIn trainer, and the founder of Social
-                            Amplifiers.
-                            He helps brands grow through data-driven digital marketing, PR, and brand strategy — with a
-                            track record across nutraceuticals, manufacturing, logistics, robotics, and D2C apparel.</p>
-                    </div>
+                <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-24">
+                    <span class="section-label fade-up">About</span>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mt-6 fade-up">
+                        <span class="line-reveal"><span>The Mind Behind</span></span><br class="hidden md:block" />
+                        <span class="line-reveal"><span><span class="gradient-text">the Strategy</span></span></span>
+                    </h2>
+                    <p class="text-slate mt-6 text-base md:text-lg font-light fade-up leading-relaxed px-4">
+                        Vivek Nathwani is an entrepreneur, digital strategist, and LinkedIn trainer, and the founder of Social Amplifiers. He helps brands grow through data-driven digital marketing, PR, and brand strategy — with a track record across nutraceuticals, manufacturing, logistics, robotics, and D2C apparel.
+                    </p>
+                </div>
 
-                    <div class="laptop-mockup-wrap parallax-x-right !mt-0">
-                        <div class="laptop-mockup">
+                <div class="w-full flex justify-center fade-up px-2">
+                    <div class="laptop-mockup-wrap w-full max-w-5xl !mt-0 relative" style="perspective: 2000px;">
+                        
+                        <!-- Glow behind laptop -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-gradient-to-tr from-sky/20 to-purple/20 blur-[100px] rounded-full pointer-events-none z-0"></div>
+
+                        <div class="laptop-mockup relative z-10" style="width: 100%; max-width: 1050px; margin: 0 auto; animation: laptop-float 6s ease-in-out infinite;">
                             <div class="laptop-screen">
                                 <div class="laptop-camera"></div>
                                 <div class="laptop-screen-inner">
@@ -321,33 +322,39 @@
                                     </div>
 
                                     <!-- About view (hidden initially) -->
-                                    <div class="laptop-about-view">
-                                        <div class="laptop-about-img-col">
+                                    <div class="laptop-about-view flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 p-6 md:p-12 w-full h-full bg-[#0B1120] text-left overflow-y-auto" style="display: none; position: absolute; inset: 0; z-index: 20;">
+                                        
+                                        <div class="w-32 md:w-56 flex-shrink-0 relative">
+                                            <div class="absolute inset-0 bg-gradient-to-tr from-sky to-purple rounded-2xl blur-xl opacity-30 animate-pulse"></div>
                                             <img src="img/Vivek-Nathwani.png"
-                                                alt="Vivek Nathwani, Business Growth Strategist and founder of Social Amplifiers"
-                                                class="laptop-about-photo">
+                                                alt="Vivek Nathwani"
+                                                class="relative w-full h-auto rounded-2xl border border-white/10 shadow-2xl object-cover aspect-square">
                                         </div>
-                                        <div class="laptop-about-text-col">
-                                            <div class="laptop-about-eyebrow">// about_me</div>
-                                            <div class="laptop-about-name">Vivek Nathwani</div>
-                                            <div class="laptop-about-role">Business Growth Strategist</div>
-                                            <div class="laptop-about-tags">
-                                                <span>Growth Strategy</span>
-                                                <span>Revenue Ops</span>
-                                                <span>Brand Positioning </span>
-                                                <span>PR & Media </span>
-                                                <span>Social Media Strategy</span>
+                                        
+                                        <div class="flex-1 max-w-xl">
+                                            <div class="inline-flex items-center gap-2 text-[10px] md:text-xs font-mono text-sky mb-3 uppercase tracking-widest bg-sky/10 px-3 py-1 rounded-full border border-sky/20">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-sky animate-pulse"></span>
+                                                about_me
                                             </div>
-                                            <div class="laptop-about-bio">Scaling ventures from seed to Series C is a
-                                                science, not a guess. I’ve helped over 150 businesses architect
-                                                sustainable, compounding growth by merging cold analytical rigor with
-                                                bold, creative strategy. If you’re looking to move past incremental
-                                                gains
-                                                and unlock exponential scale, let’s talk.</div>
+                                            
+                                            <h3 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-1">Vivek Nathwani</h3>
+                                            <p class="text-sm md:text-base text-slate-400 mb-5 font-light tracking-wide">Business Growth Strategist</p>
+                                            
+                                            <div class="flex flex-wrap gap-2 mb-6">
+                                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white font-medium shadow-sm hover:bg-white/10 transition-colors">Growth Strategy</span>
+                                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white font-medium shadow-sm hover:bg-white/10 transition-colors">Brand Positioning</span>
+                                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white font-medium shadow-sm hover:bg-white/10 transition-colors">PR & Media</span>
+                                                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white font-medium shadow-sm hover:bg-white/10 transition-colors">Social Media Strategy</span>
+                                            </div>
+                                            
+                                            <p class="text-sm md:text-[15px] text-slate-300 font-light leading-relaxed mb-8">
+                                                Scaling ventures from seed to Series C is a science, not a guess. I’ve helped over 150 businesses architect sustainable, compounding growth by merging cold analytical rigor with bold, creative strategy. If you’re looking to move past incremental gains and unlock exponential scale, let’s talk.
+                                            </p>
+                                            
                                             <a href="about.html"
-                                                class="laptop-scroll-btn inline-flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-sky hover:text-white transition-colors">
-                                                Full Profile <iconify-icon icon="lucide:arrow-right"
-                                                    width="12"></iconify-icon>
+                                                class="group inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-white hover:text-navy transition-all duration-300 bg-sky hover:bg-white px-5 py-3 rounded-xl shadow-[0_0_20px_rgba(36,93,255,0.3)]">
+                                                Full Profile 
+                                                <iconify-icon icon="lucide:arrow-right" width="14" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
                                             </a>
                                         </div>
                                     </div>
@@ -355,7 +362,7 @@
                             </div>
                             <div class="laptop-base"></div>
                         </div>
-                        <div class="laptop-reflection"></div>
+                        <div class="laptop-reflection mx-auto"></div>
                     </div>
                 </div>
             </div>
@@ -446,78 +453,253 @@
             </svg>
         </div>
 
-        <!-- ===== FEATURED RESULTS — vertical timeline ===== -->
-        <section id="work" class="py-24 md:py-32 px-6 relative overflow-hidden">
-            <div class="bg-dot-field">
-                <span class="bg-float-dot lg" style="top:12%; left:88%;"></span>
-                <span class="bg-float-dot purple" style="top:70%; left:6%;"></span>
-                <span class="bg-float-dot sm" style="top:40%; left:92%;"></span>
+        <!-- ===== VIRTUAL CMO ===== -->
+        <style>
+            @keyframes float-cmo {
+
+                0%,
+                100% {
+                    transform: translateY(0px);
+                }
+
+                50% {
+                    transform: translateY(-12px);
+                }
+            }
+
+            .float-anim {
+                animation: float-cmo 6s ease-in-out infinite;
+            }
+
+            .float-anim-delay-1 {
+                animation: float-cmo 6s ease-in-out infinite;
+                animation-delay: -2s;
+            }
+
+            .float-anim-delay-2 {
+                animation: float-cmo 6s ease-in-out infinite;
+                animation-delay: -4s;
+            }
+
+            .blur-to-clear {
+                opacity: 0;
+                filter: blur(12px);
+                transform: translateY(24px);
+                animation: reveal-cmo 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+
+            @keyframes reveal-cmo {
+                to {
+                    opacity: 1;
+                    filter: blur(0);
+                    transform: translateY(0);
+                }
+            }
+
+            .svg-line-draw {
+                stroke-dasharray: 200;
+                stroke-dashoffset: 200;
+                animation: draw-line 2.5s ease-in-out forwards 0.8s;
+            }
+
+            @keyframes draw-line {
+                to {
+                    stroke-dashoffset: 0;
+                }
+            }
+
+            .border-glow-anim {
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 20px 40px -10px rgba(17, 24, 39, 0.1);
+                transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .border-glow-anim:hover {
+                box-shadow: 0 0 0 1px rgba(36, 93, 255, 0.3), 0 30px 60px -15px rgba(36, 93, 255, 0.2);
+            }
+        </style>
+
+        <section id="virtual-cmo" class="py-24 md:py-32 px-6 relative overflow-hidden group/section">
+            <!-- Background -->
+            <div class="bg-grid-layer" style="opacity:0.25;"></div>
+            <div class="noise-overlay"></div>
+
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute bg-sky/15 rounded-full blur-[120px] w-[500px] h-[500px] -top-[10%] -left-[10%] animate-pulse"
+                    style="animation-duration: 8s;"></div>
+                <div class="absolute bg-purple/15 rounded-full blur-[120px] w-[600px] h-[600px] -bottom-[10%] -right-[10%] animate-pulse"
+                    style="animation-duration: 10s;"></div>
             </div>
 
-            <div class="max-w-6xl mx-auto relative z-10">
-                <div class="text-center mb-16">
-                    <span class="section-label fade-up">Case Studies</span>
-                    <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-4 fade-up">
-                        <span class="line-reveal"><span>Featured Results</span></span>
+            <div class="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-16 lg:gap-8">
+                <!-- Left Side (40%) -->
+                <div class="w-full lg:w-[40%] flex flex-col items-start text-left z-20">
+                    <div
+                        class="blur-to-clear inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-white/70 backdrop-blur-md mb-8 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-sky animate-pulse"></span>
+                        <span class="text-[10px] font-mono tracking-widest uppercase text-navy font-semibold">Trusted by
+                            Growing Businesses</span>
+                    </div>
+
+                    <span class="section-label blur-to-clear" style="animation-delay: 0.1s">Virtual CMO</span>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight mt-4 blur-to-clear leading-[1.1]"
+                        style="animation-delay: 0.2s">
+                        Your Executive<br />
+                        <span class="gradient-text">Growth Partner.</span>
                     </h2>
-                    <p class="text-slate mt-4 max-w-lg mx-auto text-sm md:text-base font-light fade-up">Real outcomes
-                        from
-                        real partnerships. No vanity metrics — only business impact.</p>
-                </div>
 
-                <div class="zigzag-timeline">
-                    <svg class="zigzag-spine-svg" preserveAspectRatio="none" viewBox="0 0 4 100" style="height:100%;">
-                        <path d="M2,0 L2,100" stroke="url(#snake-grad-lr)" stroke-width="4"
-                            vector-effect="non-scaling-stroke"></path>
-                    </svg>
+                    <p class="text-slate mt-6 text-base md:text-lg font-light leading-relaxed blur-to-clear max-w-md"
+                        style="animation-delay: 0.3s">
+                        Get C-level marketing leadership without the cost of hiring a full-time Chief Marketing Officer.
+                    </p>
 
-                    <!-- Step 01 — left -->
-                    <div class="zigzag-row is-left">
-                        <div class="zigzag-card glass-card">
-                            <span class="zigzag-bignum">01</span>
-                            <div class="zigzag-card-head">
-                                <span class="step-tag">STEP 01</span>
-                                <h3 class="font-display text-2xl font-semibold">Discover</h3>
-                            </div>
-                            <p class="text-slate leading-relaxed">Every successful collaboration begins by understanding
-                                your business, your audience, and your long-term vision before making strategic
-                                decisions.</p>
-                        </div>
-                        <div class="zigzag-connector"></div>
-                        <div class="zigzag-marker">
-                            <span class="zigzag-marker-ring"></span>
-                            <iconify-icon icon="lucide:search" width="26"></iconify-icon>
-                        </div>
-                        <div class="zigzag-connector"></div>
-                        <div class="zigzag-spacer"></div>
-                    </div>
-
-                    <!-- Step 02 — right -->
-                    <div class="zigzag-row is-right">
-                        <div class="zigzag-card glass-card">
-                            <span class="zigzag-bignum">02</span>
-                            <div class="zigzag-card-head">
-                                <h3 class="font-display text-2xl font-semibold">Strategize</h3>
-                                <span class="step-tag">STEP 02</span>
-                            </div>
-                            <p class="text-slate leading-relaxed">Every project is built around a clear roadmap focused
-                                on sustainable business growth, measurable goals, and real-world execution.</p>
-                        </div>
-                        <div class="zigzag-connector"></div>
-                        <div class="zigzag-marker">
-                            <span class="zigzag-marker-ring"></span>
-                            <iconify-icon icon="lucide:lightbulb" width="26"></iconify-icon>
-                        </div>
-                        <div class="zigzag-connector"></div>
-                        <div class="zigzag-spacer"></div>
+                    <div class="mt-10 blur-to-clear" style="animation-delay: 0.4s">
+                        <a href="contact.html"
+                            class="group magnetic-btn inline-flex items-center gap-3 bg-navy text-white px-7 py-4 rounded-xl hover:bg-slate transition-all duration-500 hover:-translate-y-1 shadow-[0_10px_30px_rgba(17,24,39,0.15)] hover:shadow-[0_15px_40px_rgba(17,24,39,0.25)]">
+                            <span class="btn-inner font-medium tracking-wide">Book a Strategy Call
+                                <iconify-icon icon="lucide:arrow-up-right" width="18"
+                                    class="transition-transform duration-500 group-hover:rotate-45"></iconify-icon>
+                            </span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="text-center mt-12 fade-up">
-                    <a href="case-studies.html"
-                        class="inline-flex items-center gap-2 text-sm font-medium text-sky hover:text-navy transition-colors">
-                        View All Case Studies <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
-                    </a>
+                <!-- Right Side (60%) -->
+                <div class="w-full lg:w-[60%] relative h-[500px] md:h-[600px] flex items-center justify-center blur-to-clear z-10"
+                    style="animation-delay: 0.3s">
+                    <!-- Glassmorphism Dashboard -->
+                    <div
+                        class="relative w-full max-w-3xl h-full glass-card rounded-[32px] border-glow-anim p-4 md:p-8 flex items-center justify-center bg-white/40 backdrop-blur-xl">
+
+                        <!-- SVG Connecting Lines -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index:-1;"
+                            viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path class="svg-line-draw" d="M 25,25 Q 50,50 75,25" fill="none"
+                                stroke="url(#snake-grad-lr)" stroke-width="0.3" opacity="0.6"></path>
+                            <path class="svg-line-draw" d="M 25,75 Q 50,50 75,75" fill="none"
+                                stroke="url(#snake-grad-lr)" stroke-width="0.3" opacity="0.6"></path>
+                            <path class="svg-line-draw" d="M 25,25 L 25,75" fill="none" stroke="url(#snake-grad-lr)"
+                                stroke-width="0.2" stroke-dasharray="1 2" opacity="0.4"></path>
+                            <path class="svg-line-draw" d="M 75,25 L 75,75" fill="none" stroke="url(#snake-grad-lr)"
+                                stroke-width="0.2" stroke-dasharray="1 2" opacity="0.4"></path>
+                        </svg>
+
+                        <!-- Center Core -->
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-gradient-to-tr from-sky/20 to-purple/20 blur-2xl animate-pulse">
+                        </div>
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full glass-card border border-white/80 flex items-center justify-center shadow-[0_8px_32px_rgba(36,93,255,0.2)] z-20 transition-transform duration-700 hover:scale-110">
+                            <iconify-icon icon="lucide:activity" width="28" class="text-sky"></iconify-icon>
+                        </div>
+
+                        <!-- Inner Content - Floating Cards -->
+                        <div class="relative w-full h-full">
+
+                            <!-- Card 1 (Top Left) -->
+                            <div
+                                class="absolute top-[8%] left-[2%] float-anim transition-transform duration-500 hover:-translate-y-2 w-44 md:w-56 glass-card rounded-2xl p-5 border border-white/90 bg-white/80 shadow-lg z-10">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center mb-4 border border-blue-100">
+                                    <iconify-icon icon="lucide:trending-up" width="20" class="text-sky"></iconify-icon>
+                                </div>
+                                <h4 class="font-display font-semibold text-navy text-[14px] md:text-[16px] mb-1.5">
+                                    Growth Strategy</h4>
+                                <p class="text-[12px] md:text-[13px] text-slate font-light leading-snug">Align marketing
+                                    with business goals.</p>
+                            </div>
+
+                            <!-- Card 2 (Top Right) -->
+                            <div
+                                class="absolute top-[15%] right-[2%] float-anim-delay-1 transition-transform duration-500 hover:-translate-y-2 w-44 md:w-56 glass-card rounded-2xl p-5 border border-white/90 bg-white/80 shadow-lg z-10">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center mb-4 border border-purple-100">
+                                    <iconify-icon icon="lucide:users" width="20" class="text-purple"></iconify-icon>
+                                </div>
+                                <h4 class="font-display font-semibold text-navy text-[14px] md:text-[16px] mb-1.5">Team
+                                    Leadership</h4>
+                                <p class="text-[12px] md:text-[13px] text-slate font-light leading-snug">Lead agencies
+                                    and internal teams.</p>
+                            </div>
+
+                            <!-- Card 3 (Bottom Left) -->
+                            <div
+                                class="absolute bottom-[15%] left-[5%] float-anim-delay-2 transition-transform duration-500 hover:-translate-y-2 w-44 md:w-56 glass-card rounded-2xl p-5 border border-white/90 bg-white/80 shadow-lg z-10">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center mb-4 border border-emerald-100">
+                                    <iconify-icon icon="lucide:bar-chart-3" width="20"
+                                        class="text-emerald-500"></iconify-icon>
+                                </div>
+                                <h4 class="font-display font-semibold text-navy text-[14px] md:text-[16px] mb-1.5">
+                                    Revenue & ROI</h4>
+                                <p class="text-[12px] md:text-[13px] text-slate font-light leading-snug">Track KPIs and
+                                    optimize performance.</p>
+                            </div>
+
+                            <!-- Card 4 (Bottom Right) -->
+                            <div
+                                class="absolute bottom-[6%] right-[6%] float-anim transition-transform duration-500 hover:-translate-y-2 w-44 md:w-56 glass-card rounded-2xl p-5 border border-white/90 bg-white/80 shadow-lg z-10">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center mb-4 border border-orange-100">
+                                    <iconify-icon icon="lucide:settings" width="20"
+                                        class="text-orange-500"></iconify-icon>
+                                </div>
+                                <h4 class="font-display font-semibold text-navy text-[14px] md:text-[16px] mb-1.5">
+                                    Marketing Systems</h4>
+                                <p class="text-[12px] md:text-[13px] text-slate font-light leading-snug">CRM, Automation
+                                    & Analytics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Below the layout: Benefit Cards -->
+            <div class="max-w-7xl mx-auto mt-24 md:mt-32 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card rounded-[24px] p-8 transition-transform duration-500 hover:-translate-y-2 border border-white/70 bg-white/50 hover:bg-white/80 hover:shadow-xl blur-to-clear flex flex-col"
+                        style="animation-delay: 0.5s">
+                        <div
+                            class="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-white mb-6 shadow-md">
+                            <iconify-icon icon="lucide:check" width="16"></iconify-icon>
+                        </div>
+                        <h4 class="font-display font-semibold text-navy text-lg mb-3">Executive Expertise</h4>
+                        <p class="text-sm text-slate font-light leading-relaxed">Access C-suite strategy without a
+                            full-time executive.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="glass-card rounded-[24px] p-8 transition-transform duration-500 hover:-translate-y-2 border border-white/70 bg-white/50 hover:bg-white/80 hover:shadow-xl blur-to-clear flex flex-col"
+                        style="animation-delay: 0.6s">
+                        <div
+                            class="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-white mb-6 shadow-md">
+                            <iconify-icon icon="lucide:check" width="16"></iconify-icon>
+                        </div>
+                        <h4 class="font-display font-semibold text-navy text-lg mb-3">Faster Growth</h4>
+                        <p class="text-sm text-slate font-light leading-relaxed">Clear roadmap focused on measurable
+                            revenue.</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="glass-card rounded-[24px] p-8 transition-transform duration-500 hover:-translate-y-2 border border-white/70 bg-white/50 hover:bg-white/80 hover:shadow-xl blur-to-clear flex flex-col"
+                        style="animation-delay: 0.7s">
+                        <div
+                            class="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-white mb-6 shadow-md">
+                            <iconify-icon icon="lucide:check" width="16"></iconify-icon>
+                        </div>
+                        <h4 class="font-display font-semibold text-navy text-lg mb-3">Cost Efficient</h4>
+                        <p class="text-sm text-slate font-light leading-relaxed">High-level leadership at a fraction of
+                            the cost.</p>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="glass-card rounded-[24px] p-8 transition-transform duration-500 hover:-translate-y-2 border border-white/70 bg-white/50 hover:bg-white/80 hover:shadow-xl blur-to-clear flex flex-col"
+                        style="animation-delay: 0.8s">
+                        <div
+                            class="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-white mb-6 shadow-md">
+                            <iconify-icon icon="lucide:check" width="16"></iconify-icon>
+                        </div>
+                        <h4 class="font-display font-semibold text-navy text-lg mb-3">Data Driven</h4>
+                        <p class="text-sm text-slate font-light leading-relaxed">Every decision backed by KPIs and ROI.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -888,32 +1070,52 @@
 
             <div class="nav-section-name">home</div>
         </div>
-<!-- ===== BOOK A CALL WIDGET ===== -->
-<div id="booking-widget" class="booking-widget">
-    <div id="booking-bubble" class="booking-bubble">
-        <span class="booking-bubble-dot"></span>
-        <span>Free 30-min slots open today</span>
-        <button id="booking-bubble-close" class="booking-bubble-close" aria-label="Dismiss">
-            <iconify-icon icon="lucide:x" width="12"></iconify-icon>
-        </button>
-    </div>
+        <!-- ===== BOOK A CALL WIDGET ===== -->
+        <div id="booking-widget" class="booking-widget">
+            <div id="booking-bubble" class="booking-bubble">
+                <span class="booking-bubble-dot"></span>
+                <span>Free 30-min slots open today</span>
+                <button id="booking-bubble-close" class="booking-bubble-close" aria-label="Dismiss">
+                    <iconify-icon icon="lucide:x" width="12"></iconify-icon>
+                </button>
+            </div>
 
-    <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_arq4ArX0hAGW6Ikns9AWSa2skFjrUCfltms91JYvfdIAuQ5ANHku0SHJnoLRPILM-03Oft0r"
-       target="_blank" rel="noopener noreferrer"
-       id="booking-btn" class="booking-btn magnetic-btn" aria-label="Book a call with Vivek">
-        <span class="booking-btn-border"></span>
-        <span class="btn-inner booking-btn-inner">
-            <span class="booking-btn-icon">
-                <iconify-icon icon="lucide:calendar-clock" width="19"></iconify-icon>
-            </span>
-            <span class="booking-btn-text">
-                <span class="booking-btn-title">Book a Call</span>
-                <span class="booking-btn-sub">30 min · Free</span>
-            </span>
-            <iconify-icon icon="lucide:arrow-up-right" width="15" class="booking-btn-arrow"></iconify-icon>
-        </span>
-    </a>
-</div>
+            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_arq4ArX0hAGW6Ikns9AWSa2skFjrUCfltms91JYvfdIAuQ5ANHku0SHJnoLRPILM-03Oft0r"
+                target="_blank" rel="noopener noreferrer" id="booking-btn" class="booking-btn magnetic-btn"
+                aria-label="Book a call with Vivek">
+                <span class="booking-btn-border"></span>
+                <span class="btn-inner booking-btn-inner">
+                    <span class="booking-btn-icon">
+                        <iconify-icon icon="lucide:calendar-clock" width="19"></iconify-icon>
+                    </span>
+                    <span class="booking-btn-text">
+                        <span class="booking-btn-title">Book a Call</span>
+                        <span class="booking-btn-sub">30 min · Free</span>
+                    </span>
+                    <iconify-icon icon="lucide:arrow-up-right" width="15" class="booking-btn-arrow"></iconify-icon>
+                </span>
+            </a>
+        </div>
+        <!-- ===== 3D RECEPTIONIST ROBOT WIDGET ===== -->
+        <div id="robot-widget" class="robot-widget">
+            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_arq4ArX0hAGW6Ikns9AWSa2skFjrUCfltms91JYvfdIAuQ5ANHku0SHJnoLRPILM-03Oft0r"
+                target="_blank" rel="noopener noreferrer" class="robot-link">
+                <div class="robot-tooltip">
+                    <span class="typing-text">Call me</span><span class="type-cursor"></span>
+                </div>
+                <div class="robot-model">
+                    <!-- Overlay to capture clicks over iframe -->
+                    <div style="position: absolute; inset: 0; z-index: 10;"></div>
+                    <iframe style="mix-blend-mode: screen; filter: contrast(1.1);" title="Kitchen robot Mia"
+                        frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"
+                        allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking
+                        execution-while-out-of-viewport execution-while-not-rendered web-share
+                        src="https://sketchfab.com/models/971b17ac6f7048899d68cc4fb00be7fa/embed?autostart=1&transparent=1&ui_animations=0&ui_infos=0&ui_stop=0&ui_inspector=0&ui_watermark_link=0&ui_watermark=0&ui_hint=0&ui_theme=dark&dnt=1">
+                    </iframe>
+                </div>
+            </a>
+        </div>
+
         <!-- ===== PREMIUM CHAT WIDGET ===== -->
         <div id="chat-widget" class="chat-widget">
             <button id="chat-toggle" class="chat-toggle" aria-label="Chat with Vivek">
@@ -962,7 +1164,7 @@
             </div>
         </div>
     </div>
-   <script src="script.js?v=2" defer></script>
+    <script src="script.js?v=2" defer></script>
 </body>
 
 </html>

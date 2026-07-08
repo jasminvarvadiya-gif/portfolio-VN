@@ -4028,3 +4028,106 @@ a:hover,
     background: #6C8FFF !important;
     color: #FFFFFF !important;
 }
+
+/* =========================================
+   3D RECEPTIONIST ROBOT WIDGET
+   ========================================= */
+.robot-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: auto;
+}
+
+.robot-widget:hover {
+    transform: translateX(-50%) translateY(-8px);
+}
+
+.robot-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Cute Pop-up Message */
+.robot-tooltip {
+    background: #FFFFFF;
+    color: #0F2A6B;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(36, 93, 255, 0.2);
+    border: 2px solid #6C8FFF;
+    margin-bottom: 5px;
+    position: relative;
+    animation: robot-float 2.5s infinite ease-in-out;
+}
+
+.robot-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 7px 7px 0;
+    border-style: solid;
+    border-color: #FFFFFF transparent transparent transparent;
+}
+.robot-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 9px 9px 0;
+    border-style: solid;
+    border-color: #6C8FFF transparent transparent transparent;
+    z-index: -1;
+}
+
+/* 3D Model Container */
+.robot-model {
+    width: 220px;
+    height: 220px;
+    position: relative;
+    border-radius: 50%;
+    /* Subtle glow behind the robot */
+    background: radial-gradient(circle, rgba(108,143,255,0.15) 0%, transparent 60%);
+}
+
+.robot-model iframe {
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Make click pass through to the absolute overlay */
+}
+
+/* Typing animation */
+.typing-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing-robot 2s steps(7) infinite;
+    vertical-align: bottom;
+}
+
+@keyframes typing-robot {
+    0%, 10% { width: 0; }
+    60%, 90% { width: 62px; }
+    100% { width: 0; }
+}
+
+@keyframes robot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
