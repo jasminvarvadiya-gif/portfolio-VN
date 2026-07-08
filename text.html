@@ -30,8 +30,8 @@
             theme: {
                 extend: {
                     colors: {
-                        bg: '#F8FAFC', card: '#FFFFFF', navy: '#0F172A', slate: '#475569',
-                        sky: '#0EA5E9', purple: '#7C3AED', border: '#E2E8F0',
+                        bg: '#FCFAF6', card: '#FFFFFF', navy: '#111827', slate: '#475569',
+                        sky: '#245DFF', purple: '#7C4DFF', border: '#E5E7EB',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'],
@@ -54,7 +54,7 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: #0F172A;
+            background: #111827;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -100,7 +100,7 @@
         .pl-niche {
             font-family: 'JetBrains Mono', monospace;
             font-size: clamp(0.6rem, 1.4vw, 0.8rem);
-            color: #0EA5E9;
+            color: #245DFF;
             letter-spacing: 0.4em;
             text-transform: uppercase;
             opacity: 0;
@@ -142,7 +142,7 @@
         .pl-divider {
             width: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(14,165,233,0.35), transparent);
+            background: linear-gradient(90deg, transparent, rgba(36, 93, 255,0.35), transparent);
             position: absolute;
             top: calc(50% + clamp(1.5rem, 4vw, 3.2rem));
             left: 50%;
@@ -160,12 +160,12 @@
             pointer-events: none;
         }
         .pl-ring-1 { width: 280px; height: 280px; }
-        .pl-ring-2 { width: 420px; height: 420px; border-color: rgba(14,165,233,0.05); }
-        .pl-ring-3 { width: 560px; height: 560px; border-color: rgba(124,58,237,0.03); }
+        .pl-ring-2 { width: 420px; height: 420px; border-color: rgba(36, 93, 255,0.05); }
+        .pl-ring-3 { width: 560px; height: 560px; border-color: rgba(124, 77, 255,0.03); }
         .pl-corner {
             position: absolute;
             width: 22px; height: 22px;
-            border-color: rgba(14,165,233,0.15);
+            border-color: rgba(36, 93, 255,0.15);
             border-style: solid;
         }
         .pl-corner.tl { top: 28px; left: 28px; border-width: 1px 0 0 1px; }
@@ -197,10 +197,10 @@
     <div class="pl-corner tr"></div>
     <div class="pl-corner bl"></div>
     <div class="pl-corner br"></div>
-    <div class="pl-dot" style="top:12%;left:18%;width:3px;height:3px;background:rgba(14,165,233,.25)"></div>
-    <div class="pl-dot" style="top:22%;right:14%;width:4px;height:4px;background:rgba(124,58,237,.2)"></div>
+    <div class="pl-dot" style="top:12%;left:18%;width:3px;height:3px;background:rgba(36, 93, 255,.25)"></div>
+    <div class="pl-dot" style="top:22%;right:14%;width:4px;height:4px;background:rgba(124, 77, 255,.2)"></div>
     <div class="pl-dot" style="bottom:18%;left:22%;width:2px;height:2px;background:rgba(255,255,255,.1)"></div>
-    <div class="pl-dot" style="bottom:28%;right:20%;width:3px;height:3px;background:rgba(14,165,233,.2)"></div>
+    <div class="pl-dot" style="bottom:28%;right:20%;width:3px;height:3px;background:rgba(36, 93, 255,.2)"></div>
 
     <div class="pl-inner">
         <div class="pl-line pl-name" id="pl-name"></div>
@@ -218,9 +218,9 @@
         <svg class="page-snake-svg" id="page-snake-svg" preserveAspectRatio="none">
             <defs>
                 <linearGradient id="snake-grad-lr" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#38BDF8" />
-                    <stop offset="50%" stop-color="#0EA5E9" />
-                    <stop offset="100%" stop-color="#0284C7" />
+                    <stop offset="0%" stop-color="#6C8FFF" />
+                    <stop offset="50%" stop-color="#245DFF" />
+                    <stop offset="100%" stop-color="#0F2A6B" />
                 </linearGradient>
             </defs>
             <path id="snake-lr" fill="none" stroke="url(#snake-grad-lr)"></path>
@@ -405,7 +405,7 @@
         </div>
     </section>
 
-    <div class="section-divider"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><defs><linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0EA5E9" /><stop offset="100%" stop-color="#7C3AED" /></linearGradient></defs><path class="section-divider-path" d="M0,40 C 300,90 500,0 720,45 C 940,90 1140,0 1440,50"></path></svg></div>
+    <div class="section-divider"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><defs><linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#245DFF" /><stop offset="100%" stop-color="#7C4DFF" /></linearGradient></defs><path class="section-divider-path" d="M0,40 C 300,90 500,0 720,45 C 940,90 1140,0 1440,50"></path></svg></div>
 
     <!-- SERVICES -->
     <section id="services" class="py-24 md:py-32 px-6 relative overflow-hidden">
@@ -419,14 +419,14 @@
             <div class="services-bento">
                 <div class="bento-feature-card">
                     <div>
-                        <div class="service-icon-wrap" style="background:rgba(255,255,255,0.08);"><iconify-icon icon="lucide:rocket" width="24" style="color:#38BDF8;"></iconify-icon></div>
+                        <div class="service-icon-wrap" style="background:rgba(255,255,255,0.08);"><iconify-icon icon="lucide:rocket" width="24" style="color:#6C8FFF;"></iconify-icon></div>
                         <h3 class="font-display font-semibold mb-3">Digital Marketing Consulting</h3>
                         <p class="text-sm font-light leading-relaxed max-w-sm">In-depth audience segmentation, channel mix optimization, KPI alignment</p>
                     </div>
                     <div class="mt-8 flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-sky">Core Discipline <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon></div>
                 </div>
                 <div class="bento-stack-col">
-                    <div class="bento-stack-card"><div><div class="service-icon-wrap" style="background:rgba(124,58,237,0.08);"><iconify-icon icon="lucide:cpu" width="20" style="color:#7C3AED;"></iconify-icon></div><h3 class="font-display text-lg font-semibold mb-2">PR & Thought Leadership</h3><p class="text-slate text-sm font-light leading-relaxed">Executive bylines, media relations, event PR that drives credibility</p></div></div>
+                    <div class="bento-stack-card"><div><div class="service-icon-wrap" style="background:rgba(124, 77, 255,0.08);"><iconify-icon icon="lucide:cpu" width="20" style="color:#7C4DFF;"></iconify-icon></div><h3 class="font-display text-lg font-semibold mb-2">PR & Thought Leadership</h3><p class="text-slate text-sm font-light leading-relaxed">Executive bylines, media relations, event PR that drives credibility</p></div></div>
                     <div class="bento-stack-card"><div><div class="service-icon-wrap" style="background:rgba(16,185,129,0.08);"><iconify-icon icon="lucide:trending-up" width="20" style="color:#10B981;"></iconify-icon></div><h3 class="font-display text-lg font-semibold mb-2">Social Media Campaigns</h3><p class="text-slate text-sm font-light leading-relaxed">Content calendars, influencer partnerships, performance ads</p></div></div>
                 </div>
             </div>
@@ -497,7 +497,7 @@
                 </div>
                 <div class="cta-side-card fade-up">
                     <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-sky">Growth Trajectory</span>
-                    <svg viewBox="0 0 300 160" class="w-full mt-4" style="overflow:visible;"><path d="M0,140 C 60,120 90,60 150,50 C 210,40 240,10 300,10" fill="none" stroke="url(#snake-grad-lr)" stroke-width="3" stroke-linecap="round"></path><circle cx="0" cy="140" r="4" fill="#0EA5E9"></circle><circle cx="150" cy="50" r="4" fill="#0EA5E9"></circle><circle cx="300" cy="10" r="5" fill="#7C3AED"></circle></svg>
+                    <svg viewBox="0 0 300 160" class="w-full mt-4" style="overflow:visible;"><path d="M0,140 C 60,120 90,60 150,50 C 210,40 240,10 300,10" fill="none" stroke="url(#snake-grad-lr)" stroke-width="3" stroke-linecap="round"></path><circle cx="0" cy="140" r="4" fill="#245DFF"></circle><circle cx="150" cy="50" r="4" fill="#245DFF"></circle><circle cx="300" cy="10" r="5" fill="#7C4DFF"></circle></svg>
                     <div class="cta-metric-row">
                         <div class="item"><div class="font-display text-xl font-bold text-navy">150<span class="text-sky">+</span></div><div class="text-xs text-slate mt-1">Ventures Scaled</div></div>
                         <div class="item"><div class="font-display text-xl font-bold text-navy">98<span class="text-sky">%</span></div><div class="text-xs text-slate mt-1">CPA Reduction</div></div>

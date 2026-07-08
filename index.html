@@ -45,8 +45,8 @@
             theme: {
                 extend: {
                     colors: {
-                        bg: '#F8FAFC', card: '#FFFFFF', navy: '#0F172A', slate: '#475569',
-                        sky: '#0EA5E9', purple: '#7C3AED', border: '#E2E8F0',
+                        bg: '#FCFAF6', card: '#FFFFFF', navy: '#111827', slate: '#475569',
+                        sky: '#245DFF', purple: '#7C4DFF', border: '#E5E7EB',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'],
@@ -78,9 +78,9 @@
             <svg class="page-snake-svg" id="page-snake-svg" preserveAspectRatio="none">
                 <defs>
                     <linearGradient id="snake-grad-lr" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#38BDF8" />
-                        <stop offset="50%" stop-color="#0EA5E9" />
-                        <stop offset="100%" stop-color="#0284C7" />
+                        <stop offset="0%" stop-color="#6C8FFF" />
+                        <stop offset="50%" stop-color="#245DFF" />
+                        <stop offset="100%" stop-color="#0F2A6B" />
                     </linearGradient>
 
                 </defs>
@@ -365,8 +365,8 @@
             <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
                 <defs>
                     <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#0EA5E9" />
-                        <stop offset="100%" stop-color="#7C3AED" />
+                        <stop offset="0%" stop-color="#245DFF" />
+                        <stop offset="100%" stop-color="#7C4DFF" />
                     </linearGradient>
                 </defs>
                 <path class="section-divider-path" d="M0,40 C 300,90 500,0 720,45 C 940,90 1140,0 1440,50"></path>
@@ -392,7 +392,7 @@
                     <div class="bento-feature-card">
                         <div>
                             <div class="service-icon-wrap" style="background: rgba(255,255,255,0.08);">
-                                <iconify-icon icon="lucide:rocket" width="24" style="color: #38BDF8;"></iconify-icon>
+                                <iconify-icon icon="lucide:rocket" width="24" style="color: #6C8FFF;"></iconify-icon>
                             </div>
                             <h3 class="font-display font-semibold mb-3">Digital Marketing Consulting</h3>
                             <p class="text-sm font-light leading-relaxed max-w-sm">In-depth audience segmentation,
@@ -408,8 +408,8 @@
                     <div class="bento-stack-col">
                         <div class="bento-stack-card">
                             <div>
-                                <div class="service-icon-wrap" style="background: rgba(124, 58, 237, 0.08);">
-                                    <iconify-icon icon="lucide:cpu" width="20" style="color: #7C3AED;"></iconify-icon>
+                                <div class="service-icon-wrap" style="background: rgba(124, 77, 255, 0.08);">
+                                    <iconify-icon icon="lucide:cpu" width="20" style="color: #7C4DFF;"></iconify-icon>
                                 </div>
                                 <h3 class="font-display text-lg font-semibold mb-2">PR & Thought Leadership</h3>
                                 <p class="text-slate text-sm font-light leading-relaxed">Executive bylines, media
@@ -796,9 +796,9 @@
                         <svg viewBox="0 0 300 160" class="w-full mt-4" style="overflow:visible;">
                             <path d="M0,140 C 60,120 90,60 150,50 C 210,40 240,10 300,10" fill="none"
                                 stroke="url(#snake-grad-lr)" stroke-width="3" stroke-linecap="round"></path>
-                            <circle cx="0" cy="140" r="4" fill="#0EA5E9"></circle>
-                            <circle cx="150" cy="50" r="4" fill="#0EA5E9"></circle>
-                            <circle cx="300" cy="10" r="5" fill="#7C3AED"></circle>
+                            <circle cx="0" cy="140" r="4" fill="#245DFF"></circle>
+                            <circle cx="150" cy="50" r="4" fill="#245DFF"></circle>
+                            <circle cx="300" cy="10" r="5" fill="#7C4DFF"></circle>
                         </svg>
                         <div class="cta-metric-row">
                             <div class="item">
@@ -888,7 +888,32 @@
 
             <div class="nav-section-name">home</div>
         </div>
+<!-- ===== BOOK A CALL WIDGET ===== -->
+<div id="booking-widget" class="booking-widget">
+    <div id="booking-bubble" class="booking-bubble">
+        <span class="booking-bubble-dot"></span>
+        <span>Free 30-min slots open today</span>
+        <button id="booking-bubble-close" class="booking-bubble-close" aria-label="Dismiss">
+            <iconify-icon icon="lucide:x" width="12"></iconify-icon>
+        </button>
+    </div>
 
+    <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_arq4ArX0hAGW6Ikns9AWSa2skFjrUCfltms91JYvfdIAuQ5ANHku0SHJnoLRPILM-03Oft0r"
+       target="_blank" rel="noopener noreferrer"
+       id="booking-btn" class="booking-btn magnetic-btn" aria-label="Book a call with Vivek">
+        <span class="booking-btn-border"></span>
+        <span class="btn-inner booking-btn-inner">
+            <span class="booking-btn-icon">
+                <iconify-icon icon="lucide:calendar-clock" width="19"></iconify-icon>
+            </span>
+            <span class="booking-btn-text">
+                <span class="booking-btn-title">Book a Call</span>
+                <span class="booking-btn-sub">30 min · Free</span>
+            </span>
+            <iconify-icon icon="lucide:arrow-up-right" width="15" class="booking-btn-arrow"></iconify-icon>
+        </span>
+    </a>
+</div>
         <!-- ===== PREMIUM CHAT WIDGET ===== -->
         <div id="chat-widget" class="chat-widget">
             <button id="chat-toggle" class="chat-toggle" aria-label="Chat with Vivek">

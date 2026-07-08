@@ -1337,3 +1337,55 @@ function runPreloaderTimeline(preloader, mainSite) {
     tl.to(preloader, { opacity: 0, duration: 0.6, ease: 'power2.in' }, 6.0);
     tl.set(mainSite, { clipPath: 'none', filter: 'none' }, 6.5);
 }
+/* ===== BOOK A CALL WIDGET ===== */
+(function () {
+    document.addEventListener('DOMContentLoaded', function () {
+        var toggle = document.getElementById('booking-toggle');
+        var panel  = document.getElementById('booking-panel');
+        var close  = document.getElementById('booking-close');
+        var iframe = document.getElementById('booking-iframe');
+        var loader = document.getElementById('booking-loader');
+        var isOpen = false;
+        var loaded = false;
+
+        if (!toggle || !panel) return;
+
+        function openPanel() {
+            isOpen = true;
+            panel.classList.add('is-open');
+            toggle.classList.add('is-active');
+
+            var chatBox = document.getElementById('chat-box');
+            var chatToggle = document.getElementById('chat-toggle');
+            if (chatBox && chatBox.classList.contains('is-open')) {
+                chatBox.classList.remove('is-open');
+                if (chatToggle) chatToggle.classList.remove('is-active');
+            }
+        }
+
+        function closePanel() {
+            isOpen = false;
+            panel.classList.remove('is-open');
+            toggle.classList.remove('is-active');
+        }
+
+        toggle.addEventListener('click', function (e) {
+            e.preventDefault(); e.stopPropagation();
+            if (isOpen) { closePanel(); } else { openPanel(); }
+        });
+
+        if (close) {
+            close.addEventListener('click', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                closePanel();
+            });
+        }
+
+        if (iframe && loader) {
+            iframe.addEventListener('load', function () {
+                if (!loaded) { loaded = true; loader.classList.add('is-hidden'); }
+            });
+            setTimeout(function () { loader.classList.add('is-hidden'); }, 6000);
+        }
+    });
+})();

@@ -8,7 +8,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,8 +18,8 @@
             theme: {
                 extend: {
                     colors: {
-                        bg: '#F8FAFC', card: '#FFFFFF', navy: '#0F172A', slate: '#475569',
-                        sky: '#0EA5E9', purple: '#7C3AED', border: '#E2E8F0',
+                        bg: '#FCFAF6', card: '#FFFFFF', navy: '#111827', slate: '#475569',
+                        sky: '#245DFF', purple: '#7C4DFF', border: '#E5E7EB',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'],
@@ -51,17 +53,21 @@
         <!-- ===== NAVIGATION ===== -->
         <nav class="nav-blur fixed top-0 left-0 right-0 z-50">
             <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                <a href="index.html" class="font-display font-bold text-lg tracking-tight text-navy">VN<span class="text-sky">.</span></a>
+                <a href="index.html" class="font-display font-bold text-lg tracking-tight text-navy">VN<span
+                        class="text-sky">.</span></a>
                 <div class="hidden md:flex items-center gap-8">
                     <a href="about.html" class="nav-link">About</a>
                     <a href="services.html" class="nav-link">Services</a>
                     <a href="case-studies.html" class="nav-link">Work</a>
-                  
-                    <a href="contact.html" class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-lg hover:bg-slate transition-colors">
-                        <span class="btn-inner">Let's Talk <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon></span>
+
+                    <a href="contact.html"
+                        class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-lg hover:bg-slate transition-colors">
+                        <span class="btn-inner">Let's Talk <iconify-icon icon="lucide:arrow-right"
+                                width="14"></iconify-icon></span>
                     </a>
                 </div>
-                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+                <button id="mobile-menu-btn"
+                    class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
                     <span class="bar-1 block w-5 h-[1.5px] bg-navy origin-center"></span>
                     <span class="bar-2 block w-5 h-[1.5px] bg-navy origin-center"></span>
                     <span class="bar-3 block w-5 h-[1.5px] bg-navy origin-center"></span>
@@ -90,7 +96,8 @@
 
             <!-- Background depth layers (grid + orbit rings + floating dots), same as index.html hero -->
             <div class="bg-grid-layer"></div>
-            <div class="bg-orbit-wrap" style="top:-4%; left:50%; transform:translateX(-50%); width:min(800px,88vw); height:min(800px,88vw);">
+            <div class="bg-orbit-wrap"
+                style="top:-4%; left:50%; transform:translateX(-50%); width:min(800px,88vw); height:min(800px,88vw);">
                 <svg viewBox="0 0 600 600" width="100%" height="100%">
                     <circle class="bg-orbit-ring" cx="300" cy="300" r="220"></circle>
                     <circle class="bg-orbit-ring solid" cx="300" cy="300" r="270"></circle>
@@ -113,7 +120,8 @@
                     <span class="line-reveal"><span>Tell Me About Your </span></span>
                     <span class="line-reveal"><span><span class="gradient-text">Business</span></span></span>
                 </h1>
-                <p class="text-slate mt-6 max-w-lg mx-auto text-base font-light fade-up">Tell me about your business and goals. Every engagement begins with a free 30-minute strategy call.</p>
+                <p class="text-slate mt-6 max-w-lg mx-auto text-base font-light fade-up">Tell me about your business and
+                    goals. Every engagement begins with a free 30-minute strategy call.</p>
             </div>
         </section>
 
@@ -133,7 +141,7 @@
                         <div class="space-y-5">
                             <div class="contact-info-card">
                                 <div class="contact-info-icon">
-                                    <iconify-icon icon="lucide:mail" width="20" style="color:#0EA5E9;"></iconify-icon>
+                                    <iconify-icon icon="lucide:mail" width="20" style="color:#245DFF;"></iconify-icon>
                                 </div>
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Email</div>
@@ -143,7 +151,7 @@
 
                             <div class="contact-info-card">
                                 <div class="contact-info-icon">
-                                    <iconify-icon icon="lucide:phone" width="20" style="color:#7C3AED;"></iconify-icon>
+                                    <iconify-icon icon="lucide:phone" width="20" style="color:#7C4DFF;"></iconify-icon>
                                 </div>
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Phone</div>
@@ -153,21 +161,25 @@
 
                             <div class="contact-info-card">
                                 <div class="contact-info-icon">
-                                    <iconify-icon icon="lucide:map-pin" width="20" style="color:#10B981;"></iconify-icon>
+                                    <iconify-icon icon="lucide:map-pin" width="20"
+                                        style="color:#10B981;"></iconify-icon>
                                 </div>
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Location</div>
-                                    <div class="text-sm text-slate">Ahmedabad, Gujarat<br><span class="text-xs text-slate/60">Available for remote & on-site engagements</span></div>
+                                    <div class="text-sm text-slate">Ahmedabad, Gujarat<br><span
+                                            class="text-xs text-slate/60">Available for remote & on-site
+                                            engagements</span></div>
                                 </div>
                             </div>
 
                             <div class="contact-info-card">
                                 <div class="contact-info-icon">
-                                    <iconify-icon icon="lucide:clock" width="20" style="color:#0EA5E9;"></iconify-icon>
+                                    <iconify-icon icon="lucide:clock" width="20" style="color:#245DFF;"></iconify-icon>
                                 </div>
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Response Time</div>
-                                    <div class="text-sm text-slate">Within 24 hours<br><span class="text-xs text-slate/60">Monday — Friday</span></div>
+                                    <div class="text-sm text-slate">Within 24 hours<br><span
+                                            class="text-xs text-slate/60">Monday — Friday</span></div>
                                 </div>
                             </div>
                         </div>
@@ -176,18 +188,22 @@
                         <div class="mt-10">
                             <div class="text-xs font-semibold mb-4">Connect</div>
                             <div class="flex gap-3">
-                                <a href="https://www.linkedin.com/in/viveknathwani/" class="footer-social"><iconify-icon icon="lucide:linkedin" width="18"></iconify-icon></a>
+                                <a href="https://www.linkedin.com/in/viveknathwani/" class="footer-social"><iconify-icon
+                                        icon="lucide:linkedin" width="18"></iconify-icon></a>
                             </div>
                         </div>
 
                         <!-- Calendar hint -->
                         <div class="mt-10 p-5 rounded-2xl border border-border bg-white fade-up">
                             <div class="flex items-center gap-3 mb-2">
-                                <iconify-icon icon="lucide:calendar" width="18" style="color:#0EA5E9;"></iconify-icon>
+                                <iconify-icon icon="lucide:calendar" width="18" style="color:#245DFF;"></iconify-icon>
                                 <span class="text-xs font-semibold">Prefer to book directly?</span>
                             </div>
-                            <p class="text-xs text-slate font-light leading-relaxed">You can also schedule a free 30-minute strategy call directly on my calendar. No commitment required.</p>
-                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_arq4ArX0hAGW6Ikns9AWSa2skFjrUCfltms91JYvfdIAuQ5ANHku0SHJnoLRPILM-03Oft0r" target="_blank" class="inline-flex items-center gap-2 text-xs font-medium text-sky mt-3 hover:text-navy transition-colors">
+                            <p class="text-xs text-slate font-light leading-relaxed">You can also schedule a free
+                                30-minute strategy call directly on my calendar. No commitment required.</p>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_arq4ArX0hAGW6Ikns9AWSa2skFjrUCfltms91JYvfdIAuQ5ANHku0SHJnoLRPILM-03Oft0r"
+                                target="_blank"
+                                class="inline-flex items-center gap-2 text-xs font-medium text-sky mt-3 hover:text-navy transition-colors">
                                 Open Calendar <iconify-icon icon="lucide:external-link" width="12"></iconify-icon>
                             </a>
                         </div>
@@ -197,17 +213,20 @@
                     <div class="lg:col-span-3">
                         <div class="bg-white border border-border rounded-2xl p-8 md:p-10 fade-up">
                             <h3 class="font-display text-xl font-semibold mb-2">Send a Message</h3>
-                            <p class="text-slate text-sm font-light mb-8">Fill out the form below and I'll get back to you within 24 hours.</p>
+                            <p class="text-slate text-sm font-light mb-8">Fill out the form below and I'll get back to
+                                you within 24 hours.</p>
 
                             <form id="contact-form" novalidate>
                                 <div class="grid md:grid-cols-2 gap-5 mb-5">
                                     <div>
                                         <label class="contact-field-label">Full Name <span class="req">*</span></label>
-                                        <input type="text" name="name" class="contact-input" placeholder="John Smith" required>
+                                        <input type="text" name="name" class="contact-input" placeholder="John Smith"
+                                            required>
                                     </div>
                                     <div>
                                         <label class="contact-field-label">Email <span class="req">*</span></label>
-                                        <input type="email" name="email" class="contact-input" placeholder="john@company.com" required>
+                                        <input type="email" name="email" class="contact-input"
+                                            placeholder="john@company.com" required>
                                     </div>
                                 </div>
 
@@ -218,7 +237,8 @@
                                     </div>
                                     <div>
                                         <label class="contact-field-label">Website</label>
-                                        <input type="url" name="website" class="contact-input" placeholder="https://acme.com">
+                                        <input type="url" name="website" class="contact-input"
+                                            placeholder="https://acme.com">
                                     </div>
                                 </div>
 
@@ -231,7 +251,7 @@
                                         <option value="revenue-optimization">Business Advisor</option>
                                         <option value="ai-strategy">Digital Strategy Partner</option>
                                         <option value="team-design">Guest Speaker</option>
-                                        
+
                                     </select>
                                 </div>
 
@@ -250,15 +270,19 @@
                                 </div>
 
                                 <div class="mb-8">
-                                    <label class="contact-field-label">Tell me about your challenge <span class="req">*</span></label>
-                                    <textarea name="message" class="contact-textarea" rows="5" placeholder="What's the biggest growth challenge you're facing right now? What have you tried? What does success look like in 6-12 months?" required></textarea>
+                                    <label class="contact-field-label">Tell me about your challenge <span
+                                            class="req">*</span></label>
+                                    <textarea name="message" class="contact-textarea" rows="5"
+                                        placeholder="What's the biggest growth challenge you're facing right now? What have you tried? What does success look like in 6-12 months?"
+                                        required></textarea>
                                 </div>
 
                                 <button type="submit" class="contact-submit-btn w-full justify-center">
                                     Send Message <iconify-icon icon="lucide:send" width="16"></iconify-icon>
                                 </button>
 
-                                <p class="text-[11px] text-slate/60 text-center mt-4">By submitting, you agree to our privacy policy. I'll never share your information.</p>
+                                <p class="text-[11px] text-slate/60 text-center mt-4">By submitting, you agree to our
+                                    privacy policy. I'll never share your information.</p>
                             </form>
                         </div>
                     </div>
@@ -271,8 +295,8 @@
             <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
                 <defs>
                     <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#0EA5E9" />
-                        <stop offset="100%" stop-color="#7C3AED" />
+                        <stop offset="0%" stop-color="#245DFF" />
+                        <stop offset="100%" stop-color="#7C4DFF" />
                     </linearGradient>
                 </defs>
                 <path class="section-divider-path" d="M0,40 C 300,90 500,0 720,45 C 940,90 1140,0 1440,50"></path>
@@ -293,15 +317,21 @@
                 <div class="space-y-4">
                     <div class="bg-white border border-border rounded-2xl p-6 fade-up">
                         <h3 class="font-display font-semibold text-sm mb-2">Is the initial call really free?</h3>
-                        <p class="text-slate text-sm font-light leading-relaxed">Yes, 100%. The first 30-minute call is a no-obligation strategy session</p>
+                        <p class="text-slate text-sm font-light leading-relaxed">Yes, 100%. The first 30-minute call is
+                            a no-obligation strategy session</p>
                     </div>
                     <div class="bg-white border border-border rounded-2xl p-6 fade-up">
                         <h3 class="font-display font-semibold text-sm mb-2">How quickly can we start?</h3>
-                        <p class="text-slate text-sm font-light leading-relaxed">I take on 3-4 new clients per quarter to maintain depth of engagement. If there's a fit, we can typically kick off within 1-2 weeks. Urgent situations can sometimes be accommodated faster.</p>
+                        <p class="text-slate text-sm font-light leading-relaxed">I take on 3-4 new clients per quarter
+                            to maintain depth of engagement. If there's a fit, we can typically kick off within 1-2
+                            weeks. Urgent situations can sometimes be accommodated faster.</p>
                     </div>
                     <div class="bg-white border border-border rounded-2xl p-6 fade-up">
-                        <h3 class="font-display font-semibold text-sm mb-2">Do you work with companies outside the US?</h3>
-                        <p class="text-slate text-sm font-light leading-relaxed">Absolutely. I work with clients globally and have experience across North America, Europe, and Asia-Pacific. Time zones are never a barrier — I adapt to your schedule.</p>
+                        <h3 class="font-display font-semibold text-sm mb-2">Do you work with companies outside the US?
+                        </h3>
+                        <p class="text-slate text-sm font-light leading-relaxed">Absolutely. I work with clients
+                            globally and have experience across North America, Europe, and Asia-Pacific. Time zones are
+                            never a barrier — I adapt to your schedule.</p>
                     </div>
                 </div>
             </div>
@@ -312,10 +342,13 @@
             <div class="max-w-6xl mx-auto">
                 <div class="grid md:grid-cols-4 gap-12">
                     <div class="md:col-span-2">
-                        <a href="index.html" class="font-display font-bold text-xl tracking-tight text-navy">VN<span class="text-sky">.</span></a>
-                        <p class="text-slate text-sm font-light mt-4 max-w-sm leading-relaxed">Entrepreneur | Digital Strategist | CEO, Social Amplifiers</p>
+                        <a href="index.html" class="font-display font-bold text-xl tracking-tight text-navy">VN<span
+                                class="text-sky">.</span></a>
+                        <p class="text-slate text-sm font-light mt-4 max-w-sm leading-relaxed">Entrepreneur | Digital
+                            Strategist | CEO, Social Amplifiers</p>
                         <div class="flex gap-3 mt-6">
-                            <a href="https://viveknathwani.me/" class="footer-social"><iconify-icon icon="lucide:linkedin" width="18"></iconify-icon></a>
+                            <a href="https://viveknathwani.me/" class="footer-social"><iconify-icon
+                                    icon="lucide:linkedin" width="18"></iconify-icon></a>
                         </div>
                     </div>
                     <div>
@@ -325,7 +358,7 @@
                             <a href="about.html" class="footer-link">About</a>
                             <a href="services.html" class="footer-link">Services</a>
                             <a href="case-studies.html" class="footer-link">Case Studies</a>
-                           
+
                         </div>
                     </div>
                     <div>
@@ -337,7 +370,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-center gap-4">
+                <div
+                    class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-center gap-4">
                     <p class="text-xs text-slate">&copy; 2026 Vivek Nathwani | Elevating Digital Possibilities</p>
                 </div>
             </div>
@@ -372,7 +406,8 @@
                     <div class="chat-message chat-message-incoming">
                         <div class="chat-avatar-sm">VN</div>
                         <div class="chat-bubble">
-                            Hey! 👋 Have a question or want to discuss a project? Drop your message here, and I'll get back to you shortly.
+                            Hey! 👋 Have a question or want to discuss a project? Drop your message here, and I'll get
+                            back to you shortly.
                         </div>
                     </div>
                 </div>
@@ -380,7 +415,8 @@
                 <form id="chat-form" class="chat-form">
                     <input type="text" name="name" placeholder="Your Name" class="chat-input" required>
                     <input type="email" name="email" placeholder="Email Address" class="chat-input" required>
-                    <textarea name="message" placeholder="How can I help you?" class="chat-input chat-textarea" rows="3" required></textarea>
+                    <textarea name="message" placeholder="How can I help you?" class="chat-input chat-textarea" rows="3"
+                        required></textarea>
                     <button type="submit" class="chat-submit-btn">
                         Send Message <iconify-icon icon="lucide:send" width="16"></iconify-icon>
                     </button>
