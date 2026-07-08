@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies — Vivek Nathwani</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#F8FAFC', card: '#FFFFFF', navy: '#0F172A', slate: '#475569',
+                        sky: '#0EA5E9', purple: '#7C3AED', border: '#E2E8F0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Non-critical scripts deferred so they don't block first paint (matches index.html) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===== PRELOADER — same system as index.html (pl-line1 / pl-line2) ===== -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <p id="pl-line1" class="pl-line"></p>
+            <p id="pl-line2" class="pl-line pl-line2"></p>
+        </div>
+    </div>
+
+    <div id="main-site" class="main-site">
+        <!-- ===== PREMIUM DUAL SVG SNAKE LINES (same as index.html) ===== -->
+        <div class="page-snake-wrap" id="page-snake-wrap">
+            <svg class="page-snake-svg" id="page-snake-svg" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="snake-grad-lr" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8" />
+                        <stop offset="50%" stop-color="#0EA5E9" />
+                        <stop offset="100%" stop-color="#0284C7" />
+                    </linearGradient>
+                </defs>
+                <path id="snake-lr" fill="none" stroke="url(#snake-grad-lr)"></path>
+                <path id="snake-rl" fill="none" stroke="url(#snake-grad-rl)"></path>
+            </svg>
+            <div id="snake-markers"></div>
+        </div>
+        <div class="noise-overlay"></div>
+
+        <!-- ===== NAVIGATION ===== -->
+        <nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+            <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                <a href="index.html" class="font-display font-bold text-lg tracking-tight text-navy">VN<span
+                        class="text-sky">.</span></a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="case-studies.html" class="nav-link is-active">Work</a>
+                   
+                    <a href="contact.html"
+                        class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-lg hover:bg-slate transition-colors">
+                        <span class="btn-inner">Let's Talk <iconify-icon icon="lucide:arrow-right"
+                                width="14"></iconify-icon></span>
+                    </a>
+                </div>
+                <button id="mobile-menu-btn"
+                    class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+                    <span class="bar-1 block w-5 h-[1.5px] bg-navy origin-center"></span>
+                    <span class="bar-2 block w-5 h-[1.5px] bg-navy origin-center"></span>
+                    <span class="bar-3 block w-5 h-[1.5px] bg-navy origin-center"></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ===== MOBILE MENU ===== -->
+        <div id="mobile-menu" class="mobile-menu">
+            <button id="mobile-close-btn" class="mobile-close-btn">
+                <iconify-icon icon="lucide:x" width="24"></iconify-icon>
+            </button>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="case-studies.html">Work</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <!-- ===== PAGE HERO — upgraded with the same background-layer system as index.html hero =====
+             id="hero" so script.js's getStartY() (which looks for #laptop-intro → #about → #hero)
+             starts the snake line right after this section instead of from the very top. -->
+        <section id="hero" class="page-hero relative overflow-hidden">
+            <div class="hero-gradient-bg">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+            </div>
+
+            <!-- Background depth layers (grid + orbit rings + floating dots), same as index.html hero -->
+            <div class="bg-grid-layer"></div>
+            <div class="bg-orbit-wrap"
+                style="top:-4%; left:50%; transform:translateX(-50%); width:min(800px,88vw); height:min(800px,88vw);">
+                <svg viewBox="0 0 600 600" width="100%" height="100%">
+                    <circle class="bg-orbit-ring" cx="300" cy="300" r="220"></circle>
+                    <circle class="bg-orbit-ring solid" cx="300" cy="300" r="270"></circle>
+                    <circle class="bg-orbit-ring" cx="300" cy="300" r="160"></circle>
+                </svg>
+            </div>
+            <div class="bg-dot-field">
+                <span class="bg-float-dot" style="top:18%; left:10%;"></span>
+                <span class="bg-float-dot purple lg" style="top:64%; left:16%;"></span>
+                <span class="bg-float-dot sm" style="top:30%; left:90%;"></span>
+                <span class="bg-float-dot" style="top:74%; left:84%;"></span>
+                <span class="bg-float-dot purple" style="top:10%; left:78%;"></span>
+                <span class="bg-float-dot sm" style="top:48%; left:4%;"></span>
+            </div>
+            <span class="bg-word center" aria-hidden="true" style="bottom:-10%;">CASE STUDIES</span>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-6">
+                <span class="section-label fade-up">Case Studies</span>
+                <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mt-6 leading-[0.95]">
+                    <span class="line-reveal"><span>Real Results,</span></span>
+                    <span class="line-reveal"><span><span class="gradient-text">Real Impact</span></span></span>
+                </h1>
+                <p class="text-slate mt-6 max-w-lg mx-auto text-base font-light fade-up">A selection of outcomes from 150+
+                    engagements across SaaS, e-commerce, fintech, and more.</p>
+            </div>
+        </section>
+
+        <!-- ===== MY APPROACH ===== -->
+        <section id="work" class="py-24 md:py-32 px-6 relative overflow-hidden">
+            <div class="bg-dot-field">
+                <span class="bg-float-dot lg" style="top:10%; left:90%;"></span>
+                <span class="bg-float-dot purple" style="top:72%; left:4%;"></span>
+                <span class="bg-float-dot sm" style="top:44%; left:94%;"></span>
+            </div>
+
+            <div class="max-w-6xl mx-auto relative z-10">
+                <!-- Heading -->
+                <div class="text-center mb-20">
+                    <span class="section-label">
+                        My Approach
+                    </span>
+
+                    <h2 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mt-6 leading-[0.95]">
+                        <span class="line-reveal">
+                            <span>Think.</span>
+                        </span>
+                        <span class="line-reveal">
+                            <span>
+                                <span class="gradient-text">
+                                    Build. Grow.
+                                </span>
+                            </span>
+                        </span>
+                    </h2>
+
+                    <p class="text-slate mt-8 max-w-3xl mx-auto text-lg leading-relaxed fade-up">
+                        Great businesses aren't built by chance. Every project starts with
+                        understanding your vision, defining a clear strategy, and executing
+                        with precision. My goal is to create brands and digital experiences
+                        that deliver lasting value—not just short-term results.
+                    </p>
+                </div>
+
+                <!-- Cards -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- CARD 01 -->
+                    <div class="glass-card rounded-3xl border border-border p-8 group hover:-translate-y-2 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-sky/10 flex items-center justify-center transition-all duration-500 group-hover:bg-sky group-hover:scale-110">
+                                <iconify-icon icon="lucide:search" width="28" class="text-sky group-hover:text-white"></iconify-icon>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.25em] text-slate">
+                                STEP 01
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-4">
+                            Discover
+                        </h3>
+                        <p class="text-slate leading-relaxed">
+                            Every successful collaboration begins by understanding your business,
+                            your audience, and your long-term vision before making strategic decisions.
+                        </p>
+                    </div>
+
+                    <!-- CARD 02 -->
+                    <div class="glass-card rounded-3xl border border-border p-8 group hover:-translate-y-2 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-purple/10 flex items-center justify-center transition-all duration-500 group-hover:bg-purple group-hover:scale-110">
+                                <iconify-icon icon="lucide:lightbulb" width="28" class="text-purple group-hover:text-white"></iconify-icon>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.25em] text-slate">
+                                STEP 02
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-4">
+                            Strategize
+                        </h3>
+                        <p class="text-slate leading-relaxed">
+                            Every project is built around a clear roadmap focused on sustainable
+                            business growth, measurable goals, and real-world execution.
+                        </p>
+                    </div>
+
+                    <!-- CARD 03 -->
+                    <div class="glass-card rounded-3xl border border-border p-8 group hover:-translate-y-2 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-sky/10 flex items-center justify-center transition-all duration-500 group-hover:bg-sky group-hover:scale-110">
+                                <iconify-icon icon="lucide:pen-tool" width="28" class="text-sky group-hover:text-white"></iconify-icon>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.25em] text-slate">
+                                STEP 03
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-4">
+                            Create
+                        </h3>
+                        <p class="text-slate leading-relaxed">
+                            Combining design, branding, and technology to craft premium digital
+                            experiences that leave a lasting impression.
+                        </p>
+                    </div>
+
+                    <!-- CARD 04 -->
+                    <div class="glass-card rounded-3xl border border-border p-8 group hover:-translate-y-2 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-purple/10 flex items-center justify-center transition-all duration-500 group-hover:bg-purple group-hover:scale-110">
+                                <iconify-icon icon="lucide:rocket" width="28" class="text-purple group-hover:text-white"></iconify-icon>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.25em] text-slate">
+                                STEP 04
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-4">
+                            Execute
+                        </h3>
+                        <p class="text-slate leading-relaxed">
+                            Turning ideas into reality through thoughtful execution,
+                            attention to detail, and a relentless focus on quality.
+                        </p>
+                    </div>
+
+                    <!-- CARD 05 -->
+                    <div class="glass-card rounded-3xl border border-border p-8 group hover:-translate-y-2 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-sky/10 flex items-center justify-center transition-all duration-500 group-hover:bg-sky group-hover:scale-110">
+                                <iconify-icon icon="lucide:line-chart" width="28" class="text-sky group-hover:text-white"></iconify-icon>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.25em] text-slate">
+                                STEP 05
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-4">
+                            Optimize
+                        </h3>
+                        <p class="text-slate leading-relaxed">
+                            Measuring performance, refining strategies, and continuously
+                            improving every stage to achieve stronger business outcomes.
+                        </p>
+                    </div>
+
+                    <!-- CARD 06 -->
+                    <div class="glass-card rounded-3xl border border-border p-8 group hover:-translate-y-2 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-purple/10 flex items-center justify-center transition-all duration-500 group-hover:bg-purple group-hover:scale-110">
+                                <iconify-icon icon="lucide:trending-up" width="28" class="text-purple group-hover:text-white"></iconify-icon>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.25em] text-slate">
+                                STEP 06
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-4">
+                            Scale
+                        </h3>
+                        <p class="text-slate leading-relaxed">
+                            Supporting businesses beyond launch with long-term partnerships,
+                            continuous innovation, and strategies built for sustainable growth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0EA5E9" />
+                        <stop offset="100%" stop-color="#7C3AED" />
+                    </linearGradient>
+                </defs>
+                <path class="section-divider-path" d="M0,40 C 300,90 500,0 720,45 C 940,90 1140,0 1440,50"></path>
+            </svg>
+        </div>
+
+        <!-- ===== TESTIMONIALS (Full Page) ===== -->
+        <section class="py-24 md:py-32 px-6 overflow-hidden relative">
+            <span class="bg-word left" aria-hidden="true" style="top:4%;">TESTIMONIALS</span>
+            <div class="max-w-6xl mx-auto relative z-10">
+                <div class="text-center mb-16">
+                    <span class="section-label fade-up">Testimonials</span>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-4 fade-up">
+                        <span class="line-reveal"><span>What Leaders Say</span></span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="testimonial-slider relative z-10">
+                <div class="testimonial-track">
+                    <!-- Card 1 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-sky to-purple flex items-center justify-center text-white font-display font-bold text-sm">
+                                AK</div>
+                            <div>
+                                <div class="font-semibold text-sm">Aamir Khan</div>
+                                <div class="text-xs text-slate">CEO, AHEM LIFECARE LLP</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Mr. Vivek Nathwani helped us strengthen
+                            our social media presence to reach clients looking to launch their own brand. In just the first
+                            week, we received a great response from both domestic and international markets—far better than
+                            what we expected. I highly recommend Social Amplifiers as one of the best digital marketing
+                            companies."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-purple to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                KM</div>
+                            <div>
+                                <div class="font-semibold text-sm">Krunal Makwana</div>
+                                <div class="text-xs text-slate">CMO, Aeternum</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Vivek and his team showed exceptional
+                            expertise and creativity from day one, significantly boosting our brand's visibility and
+                            engagement. They are true professionals who genuinely care about your success, with seamless
+                            communication. Thanks to them, our social media channels have been transformed. I wholeheartedly
+                            recommend this outstanding agency."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-14 h-14 rounded-full bg-gradient-to-br from-sky to-emerald-400 flex items-center justify-center text-white font-display font-bold text-base">
+                                HG</div>
+                            <div>
+                                <div class="font-semibold text-sm">Hemanth Guruswamy</div>
+                                <div class="text-xs text-slate">Chief Technology Office at LOBB Logistics</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Vivek and his team are highly recommended
+                            for their exceptional brand promotion work. They understand client goals and results-driven
+                            strategies. Their adaptability leads to impactful, tailored solutions. Vivek's proactive
+                            engagement make him a reliable marketing partner. Working with them has significantly elevated
+                            our brand presence."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                AR</div>
+                            <div>
+                                <div class="font-semibold text-sm">Dr Ankita Roohja</div>
+                                <div class="text-xs text-slate">Entrepreneur</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Strongly recommend Mr Vivek for any kind
+                            of digital marketing need..He is one of the most informed and educated personnel I have come
+                            across, in this field. More than just a digital marketing service, he is actually passionate
+                            about client's success. He suggests the best way to reach out to your clients , some of which
+                            you would have never heard of .."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- card 5 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                KS</div>
+                            <div>
+                                <div class="font-semibold text-sm">Kaushik Shah</div>
+                                <div class="text-xs text-slate">Zinc Anti-Corrosion Chemical Expert </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Vivek is an absolute whiz in his domain.
+                            He comes up with out-of-the-box ideas that are rarely found in his industry and yield excellent
+                            results in the social media segment. He has been a great asset to my organization and I would
+                            recommend him without any hesitation to anyone requiring his areas of expertise in social media
+                            marketing campaigns."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- card 6 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                NR</div>
+                            <div>
+                                <div class="font-semibold text-sm">Nitiraj Rajput </div>
+                                <div class="text-xs text-slate">Founder, Igneeva Advanced Technologies Pvt Ltd </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"A few months ago, Vivek pitched his
+                            digital marketing venture, 'Social Amplifiers.' After our first meeting, I knew I wanted to work
+                            with him on my robotics project and later on our D2C t-shirt brand, Anecdotale. "</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- card 7 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                RR</div>
+                            <div>
+                                <div class="font-semibold text-sm">Raghavendra Rao </div>
+                                <div class="text-xs text-slate">— CEO, Bernay IMC </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"A budding youngster with a flair for
+                            creativity and original ideas. Extremely committed and always willing to go the extra mile to
+                            deliver results. With his thinking cap always on, he brings fresh perspectives to every
+                            challenge. A genuine PR talent built for long-term impact and success. "</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- Duplicates for seamless loop -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-sky to-purple flex items-center justify-center text-white font-display font-bold text-sm">
+                                SK</div>
+                            <div>
+                                <div class="font-semibold text-sm">Aamir Khan</div>
+                                <div class="text-xs text-slate">CEO, AHEM LIFECARE LLP</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Mr. Vivek Nathwani helped us strengthen
+                            our social media presence to reach clients looking to launch their own brand. In just the first
+                            week, we received a great response from both domestic and international markets—far better than
+                            what we expected. I highly recommend Social Amplifiers as one of the best digital marketing
+                            companies."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-purple to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                MR</div>
+                            <div>
+                                <div class="font-semibold text-sm">Krunal Makwana</div>
+                                <div class="text-xs text-slate">CMO, Aeternum</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Vivek and his team showed exceptional
+                            expertise and creativity from day one, significantly boosting our brand's visibility and
+                            engagement. They are true professionals who genuinely care about your success, with seamless
+                            communication. Thanks to them, our social media channels have been transformed. I wholeheartedly
+                            recommend this outstanding agency."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-14 h-14 rounded-full bg-gradient-to-br from-sky to-emerald-400 flex items-center justify-center text-white font-display font-bold text-base">
+                                AL</div>
+                            <div>
+                                <div class="font-semibold text-sm">Hemanth Guruswamy</div>
+                                <div class="text-xs text-slate">Chief Technology Office at LOBB Logistics</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Vivek and his team are highly recommended
+                            for their exceptional brand promotion work. They understand client goals and results-driven
+                            strategies. Their adaptability leads to impactful, tailored solutions. Vivek's proactive
+                            engagement make him a reliable marketing partner. Working with them has significantly elevated
+                            our brand presence."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                JT</div>
+                            <div>
+                                <div class="font-semibold text-sm">Dr Ankita Roohja</div>
+                                <div class="text-xs text-slate">Entrepreneur</div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Strongly recommend Mr Vivek for any kind
+                            of digital marketing need..He is one of the most informed and educated personnel I have come
+                            across, in this field. More than just a digital marketing service, he is actually passionate
+                            about client's success. He suggests the best way to reach out to your clients , some of which
+                            you would have never heard of .."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- card 5 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                KS</div>
+                            <div>
+                                <div class="font-semibold text-sm">Kaushik Shah</div>
+                                <div class="text-xs text-slate">Zinc Anti-Corrosion Chemical Expert </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"Vivek is an absolute whiz in his domain.
+                            He comes up with out-of-the-box ideas that are rarely found in his industry and yield excellent
+                            results in the social media segment. He has been a great asset to my organization and I would
+                            recommend him without any hesitation to anyone requiring his areas of expertise in social media
+                            marketing campaigns."</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- card 6 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                NR</div>
+                            <div>
+                                <div class="font-semibold text-sm">Nitiraj Rajput </div>
+                                <div class="text-xs text-slate">Founder, Igneeva Advanced Technologies Pvt Ltd </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"A few months ago, Vivek pitched his
+                            digital marketing venture, 'Social Amplifiers.' After our first meeting, I knew I wanted to work
+                            with him on my robotics project and later on our D2C t-shirt brand, Anecdotale. "</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                    <!-- card 7 -->
+                    <div class="testimonial-card glass-card rounded-2xl p-6 border border-border">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-sky flex items-center justify-center text-white font-display font-bold text-sm">
+                                RR</div>
+                            <div>
+                                <div class="font-semibold text-sm">Raghavendra Rao </div>
+                                <div class="text-xs text-slate">— CEO, Bernay IMC </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed font-light">"A budding youngster with a flair for
+                            creativity and original ideas. Extremely committed and always willing to go the extra mile to
+                            deliver results. With his thinking cap always on, he brings fresh perspectives to every
+                            challenge. A genuine PR talent built for long-term impact and success. "</p>
+                        <div class="flex gap-1 mt-4">
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                            <iconify-icon icon="lucide:star" width="14" style="color: #F59E0B;"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path class="section-divider-path" d="M0,50 C 260,0 480,90 720,45 C 960,0 1180,90 1440,40"
+                    stroke="url(#dividerGrad)"></path>
+            </svg>
+        </div>
+
+        <!-- ===== CTA ===== -->
+        <section class="cta-gradient py-24 md:py-32 px-6 relative overflow-hidden">
+            <div class="dot-pattern absolute inset-0 opacity-30"></div>
+            <span class="bg-word center" aria-hidden="true" style="bottom:-8%;">GROWTH</span>
+            <div class="max-w-3xl mx-auto text-center relative z-10">
+                <span class="section-label fade-up">Want Results Like These?</span>
+                <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-4 fade-up">
+                    <span class="line-reveal"><span>Your Growth Story<br><span class="gradient-text-alt">Starts
+                                Here</span></span></span>
+                </h2>
+                <p class="text-slate mt-6 max-w-lg mx-auto text-sm md:text-base font-light fade-up">Every case study started
+                    with a conversation. Let's discuss what's possible for your business.</p>
+                <div class="mt-10 fade-up">
+                    <a href="contact.html"
+                        class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-sm font-semibold tracking-wider uppercase px-8 py-4 rounded-xl hover:bg-slate transition-colors">
+                        <span class="btn-inner">Start a Conversation <iconify-icon icon="lucide:arrow-right"
+                                width="16"></iconify-icon></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="border-t border-border py-16 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-12">
+                    <div class="md:col-span-2">
+                        <a href="index.html" class="font-display font-bold text-xl tracking-tight text-navy">VN<span
+                                class="text-sky">.</span></a>
+                        <p class="text-slate text-sm font-light mt-4 max-w-sm leading-relaxed">Helping ambitious businesses
+                            unlock sustainable growth through strategy, automation, and operational excellence.</p>
+                        <div class="flex gap-3 mt-6">
+                            <a href="https://viveknathwani.me/" class="footer-social"><iconify-icon icon="lucide:linkedin"
+                                    width="18"></iconify-icon></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm mb-4">Pages</h4>
+                        <div class="flex flex-col gap-3">
+                            <a href="index.html" class="footer-link">Home</a>
+                            <a href="about.html" class="footer-link">About</a>
+                            <a href="services.html" class="footer-link">Services</a>
+                            <a href="case-studies.html" class="footer-link">Case Studies</a>
+                            <a href="contact.html" class="footer-link">Contact</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm mb-4">Contact</h4>
+                        <div class="flex flex-col gap-3 text-sm text-slate">
+                            <span>viveknathwani93@gmail.com</span>
+                            <span>+91 96627 52011</span>
+                            <span>Ahmedabad, Gujarat</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-slate">&copy; 2026 Vivek Nathwani. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-xs text-slate hover:text-navy transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-xs text-slate hover:text-navy transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ===== 3D FLOATING NAV (same as index.html) ===== -->
+        <div class="floating-nav-3d">
+            <div class="cube-wrap">
+                <div class="cube-glow"></div>
+                <div class="cube-scene">
+                    <div class="cube-3d">
+                        <div class="cube-face front"><iconify-icon icon="lucide:rocket" width="20"></iconify-icon></div>
+                        <div class="cube-face back"><iconify-icon icon="lucide:brain" width="20"></iconify-icon></div>
+                        <div class="cube-face right"><iconify-icon icon="lucide:target" width="20"></iconify-icon></div>
+                        <div class="cube-face left"><iconify-icon icon="lucide:zap" width="20"></iconify-icon></div>
+                        <div class="cube-face top"><iconify-icon icon="lucide:sparkles" width="20"></iconify-icon></div>
+                        <div class="cube-face bottom"><iconify-icon icon="lucide:shield" width="20"></iconify-icon></div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-dots">
+                <button class="nav-dot active" data-target="work"><span class="nav-dot-label">Approach</span></button>
+            </div>
+            <div class="nav-section-name">work</div>
+        </div>
+
+        <!-- ===== PREMIUM CHAT WIDGET (same as index.html) ===== -->
+        <div id="chat-widget" class="chat-widget">
+            <button id="chat-toggle" class="chat-toggle" aria-label="Chat with Vivek">
+                <iconify-icon icon="lucide:message-circle" width="26" class="chat-icon-open"></iconify-icon>
+                <iconify-icon icon="lucide:x" width="26" class="chat-icon-close"></iconify-icon>
+                <span id="chat-badge" class="chat-badge">1</span>
+            </button>
+            <span class="chat-tooltip">Message Me</span>
+
+            <div id="chat-box" class="chat-box">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <div class="chat-avatar">VN</div>
+                        <div>
+                            <h4 class="chat-header-title">Chat with Vivek</h4>
+                            <span class="chat-header-status">
+                                <span class="chat-status-dot"></span> Typically replies within hours
+                            </span>
+                        </div>
+                    </div>
+                    <button id="chat-close" class="chat-close-btn">
+                        <iconify-icon icon="lucide:minus" width="20"></iconify-icon>
+                    </button>
+                </div>
+
+                <div id="chat-body" class="chat-body">
+                    <div class="chat-message chat-message-incoming">
+                        <div class="chat-avatar-sm">VN</div>
+                        <div class="chat-bubble">
+                            Hey! 👋 Have a question or want to discuss a project? Drop your message here, and I'll get back to you shortly.
+                        </div>
+                    </div>
+                </div>
+
+                <form id="chat-form" class="chat-form">
+                    <input type="text" name="name" placeholder="Your Name" class="chat-input" required>
+                    <input type="email" name="email" placeholder="Email Address" class="chat-input" required>
+                    <textarea name="message" placeholder="How can I help you?" class="chat-input chat-textarea" rows="3" required></textarea>
+                    <button type="submit" class="chat-submit-btn">
+                        Send Message <iconify-icon icon="lucide:send" width="16"></iconify-icon>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2" defer></script>
+</body>
+
+</html>

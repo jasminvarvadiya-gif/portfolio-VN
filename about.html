@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Vivek Nathwani</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#F8FAFC', card: '#FFFFFF', navy: '#0F172A', slate: '#475569',
+                        sky: '#0EA5E9', purple: '#7C3AED', border: '#E2E8F0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- PRELOADER — paste right after <body> tag -->
+    <div id="preloader">
+        <div class="pl-ring pl-ring-1"></div>
+        <div class="pl-ring pl-ring-2"></div>
+        <div class="pl-ring pl-ring-3"></div>
+        <div class="pl-corner tl"></div>
+        <div class="pl-corner tr"></div>
+        <div class="pl-corner bl"></div>
+        <div class="pl-corner br"></div>
+        <div class="pl-dot" style="top:12%;left:18%;width:3px;height:3px;background:rgba(14,165,233,.25)"></div>
+        <div class="pl-dot" style="top:22%;right:14%;width:4px;height:4px;background:rgba(124,58,237,.2)"></div>
+        <div class="pl-dot" style="bottom:18%;left:22%;width:2px;height:2px;background:rgba(255,255,255,.1)"></div>
+        <div class="pl-dot" style="bottom:28%;right:20%;width:3px;height:3px;background:rgba(14,165,233,.2)"></div>
+        <div class="pl-inner">
+            <div class="pl-name" id="pl-name"></div>
+            <div class="pl-divider" id="pl-divider"></div>
+            <div class="pl-niche" id="pl-niche"></div>
+            <div class="pl-role" id="pl-role"></div>
+            <div class="pl-tagline" id="pl-tagline"></div>
+        </div>
+    </div>
+    <!-- ===== PREMIUM DUAL SVG SNAKE LINES ===== -->
+    <div class="page-snake-wrap" id="page-snake-wrap">
+        <svg class="page-snake-svg" id="page-snake-svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="snake-grad-lr" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="50%" stop-color="#0EA5E9" />
+                    <stop offset="100%" stop-color="#0284C7" />
+                </linearGradient>
+
+            </defs>
+            <path id="snake-lr" fill="none" stroke="url(#snake-grad-lr)"></path>
+            <path id="snake-rl" fill="none" stroke="url(#snake-grad-rl)"></path>
+        </svg>
+        <div id="snake-markers"></div>
+    </div>
+    <div class="noise-overlay"></div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="font-display font-bold text-lg tracking-tight text-navy">VN<span
+                    class="text-sky">.</span></a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="about.html" class="nav-link is-active">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="case-studies.html" class="nav-link">Work</a>
+               
+                <a href="contact.html"
+                    class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-lg hover:bg-slate transition-colors">
+                    <span class="btn-inner">Let's Talk <iconify-icon icon="lucide:arrow-right"
+                            width="14"></iconify-icon></span>
+                </a>
+            </div>
+            <button id="mobile-menu-btn"
+                class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+                <span class="bar-1 block w-5 h-[1.5px] bg-navy origin-center"></span>
+                <span class="bar-2 block w-5 h-[1.5px] bg-navy origin-center"></span>
+                <span class="bar-3 block w-5 h-[1.5px] bg-navy origin-center"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div id="mobile-menu" class="mobile-menu">
+        <button id="mobile-close-btn" class="mobile-close-btn">
+            <iconify-icon icon="lucide:x" width="24"></iconify-icon>
+        </button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="case-studies.html">Work</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- ===== PAGE HERO — Enhanced with Index Animations ===== -->
+    <section id="hero"
+        class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-20 pb-16 overflow-hidden">
+
+        <div class="hero-gradient-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Background depth layers -->
+        <div class="bg-grid-layer"></div>
+        <div class="bg-orbit-wrap"
+            style="top:8%; left:50%; transform:translateX(-50%); width:min(900px,90vw); height:min(900px,90vw);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%">
+                <circle class="bg-orbit-ring" cx="300" cy="300" r="220"></circle>
+                <circle class="bg-orbit-ring solid" cx="300" cy="300" r="270"></circle>
+                <circle class="bg-orbit-ring" cx="300" cy="300" r="160"></circle>
+            </svg>
+        </div>
+        <div class="bg-dot-field">
+            <span class="bg-float-dot" style="top:22%; left:12%;"></span>
+            <span class="bg-float-dot purple lg" style="top:68%; left:18%;"></span>
+            <span class="bg-float-dot sm" style="top:35%; left:88%;"></span>
+            <span class="bg-float-dot" style="top:78%; left:82%;"></span>
+            <span class="bg-float-dot purple" style="top:14%; left:76%;"></span>
+            <span class="bg-float-dot sm" style="top:52%; left:6%;"></span>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <span class="hero-badge-line w-8 h-px bg-border"></span>
+                <span class="flex items-center gap-2">
+                    <span class="hero-label-char">A</span><span class="hero-label-char">B</span><span
+                        class="hero-label-char">O</span><span class="hero-label-char">U</span><span
+                        class="hero-label-char">T</span>
+                    <span class="hero-label-char mx-1">·</span>
+                    <span class="hero-label-char">M</span><span class="hero-label-char">E</span>
+                </span>
+                <span class="hero-badge-line w-8 h-px bg-border"></span>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.95]">
+                <span class="line-reveal"><span>The Strategy</span></span>
+                <span class="line-reveal"><span>Behind the <span class="gradient-text">Growth</span></span></span>
+            </h1>
+
+            <p id="hero-sub" class="mt-8 text-slate text-base md:text-lg font-light max-w-xl mx-auto leading-relaxed">
+                An entrepreneur and digital strategist helping brands turn ambition into measurable, compounding growth.
+            </p>
+
+            <!-- Mobile-visible inline metrics -->
+            <div class="mt-12 flex items-center justify-center gap-8 md:gap-12 lg:hidden">
+                <div class="metric-item text-center">
+                    <div class="font-display text-2xl md:text-3xl font-bold text-navy">400K<span
+                            class="text-sky">+</span></div>
+                    <div class="text-xs text-slate mt-1 font-medium">Community Grown</div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item text-center">
+                    <div class="font-display text-2xl md:text-3xl font-bold text-navy">8<span class="text-sky">+</span>
+                    </div>
+                    <div class="text-xs text-slate mt-1 font-medium">Cities Served</div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item text-center">
+                    <div class="font-display text-2xl md:text-3xl font-bold text-navy">91<span class="text-sky">%</span>
+                    </div>
+                    <div class="text-xs text-slate mt-1 font-medium">CPA Reduction</div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <span class="text-[10px] font-mono tracking-widest uppercase text-slate">Scroll</span>
+            <iconify-icon icon="lucide:chevron-down" width="16" class="text-slate"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT MAIN ===== -->
+    <section id="about" class="py-20 md:py-28 px-6 relative overflow-hidden">
+        <span class="bg-word left" aria-hidden="true" style="top:8%;">ABOUT</span>
+        <div class="bg-grid-layer" style="opacity:0.3;"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Portrait -->
+                <div class="relative fade-up">
+                    <div class="about-portrait-outer">
+                        <div class="about-portrait-card">
+                            <img src="img/Vivek-Nathwani.png" alt="Vivek Nathwani" class="about-image">
+                            <div class="about-portrait-sheen"></div>
+                            <div class="about-portrait-rings">
+                                <span></span><span></span><span></span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- Floating badges -->
+                    <div class="about-float-badge badge-left">
+                        <div>
+                            <div class="num">400K+</div>
+                            <div class="lbl">Community Grown</div>
+                        </div>
+                    </div>
+
+                    <div class="about-float-badge badge-right badge-delay">
+                        <div>
+                            <div class="num">91%</div>
+                            <div class="lbl">CPA Reduction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <div>
+                    <div class="about-divider mb-6 fade-up"></div>
+                    <h2 class="about-name-inline fade-up">Vivek Nathwani</h2>
+                    <p class="text-sky font-mono text-xs tracking-wider uppercase mt-3 fade-up">Entrepreneur · Digital
+                        Strategist · LinkedIn Trainer · CEO, Social Amplifiers</p>
+
+                    <p class="text-slate mt-6 text-sm leading-relaxed font-light fade-up">
+                        I'm an entrepreneur and digital strategist based in Ahmedabad, and the founder of Social
+                        Amplifiers — a digital marketing, PR, and brand strategy consultancy.
+                    </p>
+                    <p class="text-slate mt-4 text-sm leading-relaxed font-light fade-up">
+                        My work spans manufacturing, nutraceuticals, logistics, tech & robotics, and D2C apparel —
+                        helping brands build social media presence, PR visibility, and lead generation systems that
+                        drive real results, not vanity metrics.
+                    </p>
+                    <p class="text-slate mt-4 text-sm leading-relaxed font-light fade-up">
+                        Beyond client work, I'm active as a startup mentor, keynote speaker, and workshop facilitator on
+                        digital marketing, analytics, and PR strategy.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mt-8">
+                        <span class="about-tag"><iconify-icon icon="lucide:check-circle" width="14"
+                                style="color:#0EA5E9;"></iconify-icon> Growth Strategy</span>
+                        <span class="about-tag"><iconify-icon icon="lucide:check-circle" width="14"
+                                style="color:#7C3AED;"></iconify-icon>PR & Media Outreach </span>
+                        <span class="about-tag"><iconify-icon icon="lucide:check-circle" width="14"
+                                style="color:#10B981;"></iconify-icon> Brand Positioning </span>
+                        <span class="about-tag"><iconify-icon icon="lucide:check-circle" width="14"
+                                style="color:#0EA5E9;"></iconify-icon>Social Media Optimization </span>
+                        <span class="about-tag"><iconify-icon icon="lucide:check-circle" width="14"
+                                style="color:#7C3AED;"></iconify-icon>Startup Advisory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0EA5E9" />
+                    <stop offset="100%" stop-color="#7C3AED" />
+                </linearGradient>
+            </defs>
+            <path class="section-divider-path" d="M0,40 C 300,90 500,0 720,45 C 940,90 1140,0 1440,50"></path>
+        </svg>
+    </div>
+
+    <!-- ===== PRINCIPLES ===== -->
+    <section id="principles" class="py-20 md:py-28 px-6 relative overflow-hidden">
+        <div class="bg-dot-field">
+            <span class="bg-float-dot lg" style="top:15%; left:88%;"></span>
+            <span class="bg-float-dot purple" style="top:75%; left:5%;"></span>
+        </div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="section-label fade-up">Principles</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-4 fade-up">
+                    <span class="line-reveal"><span>How I Work</span></span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="principle-card">
+                    <iconify-icon icon="lucide:search" width="24" style="color:#0EA5E9;"
+                        class="mb-4 block"></iconify-icon>
+                    <h3 class="font-display text-lg font-semibold mb-2">Strategic Thinking</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Every engagement starts with understanding
+                        the full picture before recommending a single change.</p>
+                </div>
+
+                <div class="principle-card">
+                    <iconify-icon icon="lucide:layers" width="24" style="color:#7C3AED;"
+                        class="mb-4 block"></iconify-icon>
+                    <h3 class="font-display text-lg font-semibold mb-2">Data-Driven Decisions </h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Insights and market research guide every
+                        strategy, not guesswork.</p>
+                </div>
+
+                <div class="principle-card">
+                    <iconify-icon icon="lucide:shield-check" width="24" style="color:#10B981;"
+                        class="mb-4 block"></iconify-icon>
+                    <h3 class="font-display text-lg font-semibold mb-2">Scalable Planning </h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Systems built to compound over time, not
+                        one-off campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PHILOSOPHY ===== -->
+    <section id="philosophy" class="py-32 px-6 relative bg-white">
+        <div class="max-w-6xl mx-auto">
+            <header class="mb-24">
+                <span class="section-label">Philosophy</span>
+                <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mt-6">What I Believe</h2>
+            </header>
+
+            <div class="grid md:grid-cols-2 gap-8" id="philosophy-grid">
+                <div
+                    class="philosophy-item p-10 border border-slate-200 rounded-3xl hover:border-sky-500 transition-colors duration-500">
+                    <span class="expertise-number">01</span>
+                    <h3 class="text-xl font-bold mt-4 mb-3">Systems Thinking</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Growth is a system, not a tactic —
+                        product, marketing, PR, and brand must move together.</p>
+                </div>
+                <div
+                    class="philosophy-item p-10 border border-slate-200 rounded-3xl hover:border-sky-500 transition-colors duration-500">
+                    <span class="expertise-number">02</span>
+                    <h3 class="text-xl font-bold mt-4 mb-3">Strategic Judgment</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Data informs decisions, but judgment
+                        drives strategy.</p>
+                </div>
+                <div
+                    class="philosophy-item p-10 border border-slate-200 rounded-3xl hover:border-sky-500 transition-colors duration-500">
+                    <span class="expertise-number">03</span>
+                    <h3 class="text-xl font-bold mt-4 mb-3">Execution</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">Speed and consistency in execution beat
+                        perfection.</p>
+                </div>
+                <div
+                    class="philosophy-item p-10 border border-slate-200 rounded-3xl hover:border-sky-500 transition-colors duration-500">
+                    <span class="expertise-number">04</span>
+                    <h3 class="text-xl font-bold mt-4 mb-3">Positioning</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed font-light">The best brand positioning is simple to
+                        understand but hard to copy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="section-divider">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path class="section-divider-path" d="M0,50 C 260,0 480,90 720,45 C 960,0 1180,90 1440,40"
+                stroke="url(#dividerGrad)"></path>
+        </svg>
+    </div>
+
+    <!-- ===== EXPERTISE (Bento Grid) ===== -->
+    <section id="expertise" class="py-20 md:py-28 px-6 relative overflow-hidden">
+        <span class="bg-word right" aria-hidden="true" style="bottom:-4%;">SKILLS</span>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <span class="section-label fade-up">Expertise</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mt-4 fade-up">
+                    <span class="line-reveal"><span>Core Competencies</span></span>
+                </h2>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-item bento-item-large">
+                    <span class="expertise-number">01</span>
+                    <h3 class="font-display text-xl font-semibold mt-2 mb-3">Digital Marketing Consulting</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">In-depth audience segmentation, channel mix
+                        optimization, KPI alignment</p>
+                </div>
+                <div class="bento-item">
+                    <span class="expertise-number">02</span>
+                    <h3 class="font-display text-lg font-semibold mt-2 mb-3">. PR & Thought Leadership</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Executive bylines, media relations, event
+                        PR that drives credibility</p>
+                </div>
+                <div class="bento-item">
+                    <span class="expertise-number">03</span>
+                    <h3 class="font-display text-lg font-semibold mt-2 mb-3">Brand Strategy & Positioning</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Building automated acquisition engines that
+                        scale without proportional headcount growth.</p>
+                </div>
+                <div class="bento-item bento-item-large">
+                    <span class="expertise-number">04</span>
+                    <h3 class="font-display text-xl font-semibold mt-2 mb-3">Paid Media & Lead Gen</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Conversion-focused funnels, landing page
+                        CRO, email nurturing sequences</p>
+                </div>
+                <div class="bento-item">
+                    <span class="expertise-number">05</span>
+                    <h3 class="font-display text-lg font-semibold mt-2 mb-3">Social Media Campaigns</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Content calendars, influencer partnerships,
+                        performance ads</p>
+                </div>
+                <div class="bento-item">
+                    <span class="expertise-number">06</span>
+                    <h3 class="font-display text-lg font-semibold mt-2 mb-3">Video & Content Production / Workshops &
+                        Keynotes</h3>
+                    <p class="text-slate text-sm font-light leading-relaxed">Script-to-screen video campaigns,
+                        animation, storytelling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats" class="py-20 md:py-28 px-6 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="about-stat-card text-center">
+                    <div class="font-display text-3xl md:text-4xl font-bold gradient-text-alt">490+</div>
+                    <div class="text-xs text-slate mt-2 font-medium">Community Grown</div>
+                </div>
+                <div class="about-stat-card text-center">
+                    <div class="font-display text-3xl md:text-4xl font-bold gradient-text-alt">8+</div>
+                    <div class="text-xs text-slate mt-2 font-medium">Cities Served</div>
+                </div>
+                <div class="about-stat-card text-center">
+                    <div class="font-display text-3xl md:text-4xl font-bold gradient-text-alt">91%</div>
+                    <div class="text-xs text-slate mt-2 font-medium">Retention Rate (up from 18%)</div>
+                </div>
+                <div class="about-stat-card text-center">
+                    <div class="font-display text-3xl md:text-4xl font-bold gradient-text-alt">38%</div>
+                    <div class="text-xs text-slate mt-2 font-medium">Retention Rate (up from 18%)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path class="section-divider-path" d="M0,30 C 300,80 500,10 720,55 C 940,100 1140,20 1440,60"
+                stroke="url(#dividerGrad)"></path>
+        </svg>
+    </div>
+
+    <!-- ===== AWARDS ===== -->
+    <section id="awards" class="py-28 relative overflow-hidden">
+        <span class="bg-word left" aria-hidden="true" style="top:4%;">AWARDS</span>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+            <div class="text-center mb-16">
+                <span class="section-label">Recognition</span>
+                <h2 class="text-5xl font-bold mt-4">
+                    Awards <span class="gradient-text">& Media</span>
+                </h2>
+                <p class="text-slate-500 mt-5 max-w-2xl mx-auto">
+                    A collection of awards, recognitions and media coverage.
+                </p>
+            </div>
+
+            <div class="gallery-tabs">
+                <button type="button" class="gallery-btn active" data-target="awards-panel">Awards</button>
+                <button type="button" class="gallery-btn" data-target="media-panel">Media</button>
+            </div>
+
+            <div id="awards-panel" class="gallery-panel">
+                <div class="gallery-card">
+                    <img src="img/1-1.png" alt="Under 30 Rising Entrepreneur">
+                    <div class="award-overlay">
+                        <span>Award</span>
+                        <h3>Under 30 Rising Entrepreneur</h3>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="img/2-1.png" alt="Startup Mentor">
+                    <div class="award-overlay">
+                        <span>Award</span>
+                        <h3>Startup Mentor</h3>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="img/3-1.png" alt="National Excellence">
+                    <div class="award-overlay">
+                        <span>Award</span>
+                        <h3>National Excellence</h3>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="img/4-1.png" alt="India Social Impact">
+                    <div class="award-overlay">
+                        <span>Award</span>
+                        <h3>India Social Impact</h3>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="img/5-1.png" alt="Vyapar Jagat">
+                    <div class="award-overlay">
+                        <span>Award</span>
+                        <h3>Vyapar Jagat<br>(Young Business Man)</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div id="media-panel" class="gallery-panel" style="display:none;">
+                <a target="_blank"
+                    href="https://www.ahmedabadmirror.com/rise-of-the-relentless-stories-of-unstoppable-entrepreneurs/81877024.html"
+                    class="gallery-card">
+                    <img src="img/Ahmedabad-Mirror.png" alt="Media 1">
+                </a>
+                <a target="_blank"
+                    href="https://www.deccanchronicle.com/in-focus/110122/kye-global-announcing-the-top-30-entrepreneurs-of-the-nation.html"
+                    class="gallery-card">
+                    <img src="img/Chronicle.png" alt="Media 2">
+                </a>
+                <a target="_blank" href="https://youtu.be/2vc-P2bu_uA?si=mwgjhZebclhMO1pw" class="gallery-card">
+                    <img src="img/ENTOW.png" alt="Media 3">
+                </a>
+                <a target="_blank" href="https://youtu.be/0FLqwOD7AsQ?si=BrueBCHQ9ed-AkZM" class="gallery-card">
+                    <img src="img/Morbiupdate.png" alt="Media 4">
+                </a>
+                <a target="_blank" href="https://youtu.be/WIJbB-IW7Cg?si=IExuhm79Fo4nOn5L" class="gallery-card">
+                    <img src="img/niche.png" alt="Media 5">
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== INDUSTRY MARQUEE ===== -->
+    <section class="py-16 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <p class="text-center text-[10px] font-mono tracking-[0.2em] uppercase text-slate mb-10 fade-up">Industries
+                I've Scaled</p>
+            <div class="about-marquee-mask">
+                <div class="about-marquee-track">
+                    <span class="industry-chip"><iconify-icon icon="lucide:cloud" width="14"
+                            style="color:#0EA5E9;"></iconify-icon> Manufacturing & Chemicals </span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:shopping-bag" width="14"
+                            style="color:#7C3AED;"></iconify-icon>Nutraceuticals</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:landmark" width="14"
+                            style="color:#10B981;"></iconify-icon>Logistics</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:heart-pulse" width="14"
+                            style="color:#0EA5E9;"></iconify-icon>Tech & Robotics</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:graduation-cap" width="14"
+                            style="color:#7C3AED;"></iconify-icon>D2D Apparel</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:building-2" width="14"
+                            style="color:#10B981;"></iconify-icon>Barand & Engagement</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:cloud" width="14"
+                            style="color:#0EA5E9;"></iconify-icon> Manufacturing & Chemicals </span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:shopping-bag" width="14"
+                            style="color:#7C3AED;"></iconify-icon>Nutraceuticals</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:landmark" width="14"
+                            style="color:#10B981;"></iconify-icon>Logistics</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:heart-pulse" width="14"
+                            style="color:#0EA5E9;"></iconify-icon>Tech & Robotics</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:graduation-cap" width="14"
+                            style="color:#7C3AED;"></iconify-icon>D2D Apparel</span>
+                    <span class="industry-chip"><iconify-icon icon="lucide:building-2" width="14"
+                            style="color:#10B981;"></iconify-icon>Barand & Engagement</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section id="cta" class="cta-gradient py-24 md:py-32 px-6 relative overflow-hidden">
+        <div class="dot-pattern absolute inset-0 opacity-30"></div>
+        <span class="bg-word center" aria-hidden="true" style="bottom:-10%;">GROWTH</span>
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <span class="section-label fade-up">Ready to Work Together?</span>
+            <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-4 fade-up">
+                <span class="line-reveal"><span>Let's Discuss Your<br><span class="gradient-text-alt">Growth
+                            Potential</span></span></span>
+            </h2>
+            <p class="text-slate mt-6 max-w-lg mx-auto text-sm md:text-base font-light fade-up">Every engagement start
+                with a free 30-minute strategy call.</p>
+            <div class="mt-10 fade-up">
+                <a href="contact.html"
+                    class="magnetic-btn inline-flex items-center gap-2 bg-navy text-white text-sm font-semibold tracking-wider uppercase px-8 py-4 rounded-xl hover:bg-slate transition-colors">
+                    <span class="btn-inner">Start a Conversation <iconify-icon icon="lucide:arrow-right"
+                            width="16"></iconify-icon></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-t border-border py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <a href="index.html" class="font-display font-bold text-xl tracking-tight text-navy">VN<span
+                            class="text-sky">.</span></a>
+                    <p class="text-slate text-sm font-light mt-4 max-w-sm leading-relaxed">Helping ambitious businesses
+                        unlock sustainable growth through strategy, automation, and operational excellence.</p>
+                    <div class="flex gap-3 mt-6">
+                        <a href="https://viveknathwani.me/" class="footer-social"><iconify-icon icon="lucide:linkedin"
+                                width="18"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm mb-4">Pages</h4>
+                    <div class="flex flex-col gap-3">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="about.html" class="footer-link">About</a>
+                        <a href="services.html" class="footer-link">Services</a>
+                        <a href="case-studies.html" class="footer-link">Case Studies</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm mb-4">Contact</h4>
+                    <div class="flex flex-col gap-3 text-sm text-slate">
+                        <span>viveknathwani93@gmail.com</span>
+                        <span>+91 96627 52011</span>
+                        <span>Ahmedabad, Gujarat</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate">&copy; 2026 Vivek Nathwani. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-xs text-slate hover:text-navy transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-xs text-slate hover:text-navy transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 3D FLOATING NAV ===== -->
+    <div class="floating-nav-3d">
+        <div class="cube-wrap">
+            <div class="cube-glow"></div>
+            <div class="cube-scene">
+                <div class="cube-3d">
+                    <div class="cube-face front"><iconify-icon icon="lucide:user" width="20"></iconify-icon></div>
+                    <div class="cube-face back"><iconify-icon icon="lucide:compass" width="20"></iconify-icon></div>
+                    <div class="cube-face right"><iconify-icon icon="lucide:layers" width="20"></iconify-icon></div>
+                    <div class="cube-face left"><iconify-icon icon="lucide:award" width="20"></iconify-icon></div>
+                    <div class="cube-face top"><iconify-icon icon="lucide:sparkles" width="20"></iconify-icon></div>
+                    <div class="cube-face bottom"><iconify-icon icon="lucide:shield" width="20"></iconify-icon></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-dots">
+            <button class="nav-dot active" data-target="hero"><span class="nav-dot-label">Hero</span></button>
+            <button class="nav-dot" data-target="about"><span class="nav-dot-label">About</span></button>
+            <button class="nav-dot" data-target="principles"><span class="nav-dot-label">Principles</span></button>
+            <button class="nav-dot" data-target="expertise"><span class="nav-dot-label">Expertise</span></button>
+            <button class="nav-dot" data-target="awards"><span class="nav-dot-label">Awards</span></button>
+            <button class="nav-dot" data-target="cta"><span class="nav-dot-label">Contact</span></button>
+        </div>
+
+        <div class="nav-section-name">hero</div>
+    </div>
+
+    <!-- ===== PREMIUM CHAT WIDGET ===== -->
+    <div id="chat-widget" class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle" aria-label="Chat with Vivek">
+            <iconify-icon icon="lucide:message-circle" width="26" class="chat-icon-open"></iconify-icon>
+            <iconify-icon icon="lucide:x" width="26" class="chat-icon-close"></iconify-icon>
+            <span id="chat-badge" class="chat-badge">1</span>
+        </button>
+        <span class="chat-tooltip">Message Me</span>
+
+        <div id="chat-box" class="chat-box">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">VN</div>
+                    <div>
+                        <h4 class="chat-header-title">Chat with Vivek</h4>
+                        <span class="chat-header-status">
+                            <span class="chat-status-dot"></span> Typically replies within hours
+                        </span>
+                    </div>
+                </div>
+                <button id="chat-close" class="chat-close-btn">
+                    <iconify-icon icon="lucide:minus" width="20"></iconify-icon>
+                </button>
+            </div>
+
+            <div id="chat-body" class="chat-body">
+                <div class="chat-message chat-message-incoming">
+                    <div class="chat-avatar-sm">VN</div>
+                    <div class="chat-bubble">
+                        Hey! 👋 Have a question or want to discuss a project? Drop your message here, and I'll get back
+                        to you shortly.
+                    </div>
+                </div>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <input type="text" name="name" placeholder="Your Name" class="chat-input" required>
+                <input type="email" name="email" placeholder="Email Address" class="chat-input" required>
+                <textarea name="message" placeholder="How can I help you?" class="chat-input chat-textarea" rows="3"
+                    required></textarea>
+                <button type="submit" class="chat-submit-btn">
+                    Send Message <iconify-icon icon="lucide:send" width="16"></iconify-icon>
+                </button>
+            </form>
+        </div>
+    </div>
+
+   <script src="script.js?v=2" defer></script>
+</body>
+
+</html>
